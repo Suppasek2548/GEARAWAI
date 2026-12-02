@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
-import { getCurrentUser, isActiveAdmin } from "@/lib/auth/dal";
+import { getCurrentUser } from "@/lib/auth/dal";
 import { thTodayISO } from "@/lib/utils/format";
 import { formatAddressLines } from "@/lib/utils/address";
 import { getMyAddresses } from "@/lib/data/member";
@@ -54,8 +54,7 @@ async function ProfileContent() {
           address: p.address,
           avatarUrl: p.avatar_url,
         }}
-        // admins have no Addresses menu (D-24), so they get no picker
-        savedAddresses={isActiveAdmin(user) ? undefined : savedAddresses}
+        savedAddresses={savedAddresses}
       />
       <BirthDateForm birthDate={p.birth_date} changeCount={p.birth_date_change_count} today={thTodayISO()} />
     </>

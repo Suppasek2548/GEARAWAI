@@ -34,7 +34,7 @@ export function ProfileForm({
   savedAddresses,
 }: {
   profile: Profile;
-  /** undefined = no picker (admins have no Addresses menu, D-24) */
+  /** the user's own saved shipping addresses (D-24); undefined = no picker */
   savedAddresses?: SavedAddressOption[];
 }) {
   const [state, action, saving] = useActionState<ProfileFormState, FormData>(updateProfileAction, {
