@@ -6,7 +6,8 @@ import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
 import { setAvatarUrlAction, updateProfileAction, type ProfileFormState } from "@/lib/actions/member";
 import { Button } from "@/components/ui/button";
-import { Field, Input, Textarea } from "@/components/ui/field";
+import Link from "next/link";
+import { Field, Input, Select, Textarea } from "@/components/ui/field";
 import { MemberAvatar } from "./member-avatar";
 import { useFocusFirstError } from "@/hooks/use-focus-first-error";
 
@@ -22,11 +23,26 @@ type Profile = {
   avatarUrl: string | null;
 };
 
-/** S14-F02 — only full_name, phone, address, avatar_url are writable by members (column GRANT, R-01). */
-export function ProfileForm({ profile }: { profile: Profile }) {
+export type SavedAddressOption = { id: string; label: string; text: string };
+
+/**
+ * S14-F02 — only full_name, phone, address, avatar_url are writable by members (column GRANT, R-01).
+ * The address can be filled from a saved shipping address (/dashboard/addresses) and still edited by hand.
+ */
+export function ProfileForm({
+  profile,
+  savedAddresses,
+}: {
+  profile: Profile;
+  /** undefined = no picker (admins have no Addresses menu, D-24) */
+  savedAddresses?: SavedAddressOption[];
+}) {
   const [state, action, saving] = useActionState<ProfileFormState, FormData>(updateProfileAction, {
     status: "idle",
   });
+  // controlled so a picked saved address shows immediately (and survives the form reset after saving)
+  const [address, setAddress] = useState(profile.address ?? "");
+  const picked = savedAddresses?.find((a) => a.text === address)?.id ?? "";
   const [avatar, setAvatar] = useState(profile.avatarUrl);
   const [uploading, startUpload] = useTransition();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -139,11 +155,46 @@ export function ProfileForm({ profile }: { profile: Profile }) {
             />
           </Field>
         </div>
+        {savedAddresses && (
+          <Field
+            id="savedAddress"
+            label="เลือกจากที่อยู่สำหรับจัดส่งที่บันทึกไว้"
+            hint={savedAddresses.length ? "เลือกแล้วระบบจะเติมช่องที่อยู่ด้านล่างให้ แก้ไขต่อได้ก่อนกดบันทึก" : undefined}
+          >
+            {savedAddresses.length ? (
+              <Select
+                id="savedAddress"
+                value={picked}
+                onChange={(e) => {
+                  const a = savedAddresses.find((x) => x.id === e.target.value);
+                  if (a) setAddress(a.text);
+                }}
+              >
+                <option value="" disabled>
+                  — เลือกที่อยู่ ({savedAddresses.length} รายการ) —
+                </option>
+                {savedAddresses.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.label}
+                  </option>
+                ))}
+              </Select>
+            ) : (
+              <p className="text-sm text-ink-soft">
+                ยังไม่มีที่อยู่ที่บันทึกไว้ —{" "}
+                <Link href="/dashboard/addresses/new" className="text-brand-accent hover:underline">
+                  เพิ่มที่อยู่สำหรับจัดส่ง
+                </Link>
+              </p>
+            )}
+          </Field>
+        )}
         <Field id="address" label="ที่อยู่ (ใช้เติมอัตโนมัติตอน Checkout)" error={fe.address}>
           <Textarea
             id="address"
             name="address"
-            defaultValue={profile.address ?? ""}
+            value={address}
+            onChange={(e) => setAddress(e.target.value)}
             maxLength={500}
             className="min-h-28"
             invalid={Boolean(fe.address)}
