@@ -1435,6 +1435,111 @@ export type Database = {
         }
         Relationships: []
       }
+      themes: {
+        Row: {
+          base_mode: string
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          is_default: boolean
+          is_system: boolean
+          key: string
+          name: string
+          radius_btn: number
+          radius_card: number
+          shadow_level: string
+          status: Database["public"]["Enums"]["theme_status"]
+          tokens: Json
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          base_mode: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          is_default?: boolean
+          is_system?: boolean
+          key: string
+          name: string
+          radius_btn?: number
+          radius_card?: number
+          shadow_level?: string
+          status?: Database["public"]["Enums"]["theme_status"]
+          tokens: Json
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          base_mode?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          is_default?: boolean
+          is_system?: boolean
+          key?: string
+          name?: string
+          radius_btn?: number
+          radius_card?: number
+          shadow_level?: string
+          status?: Database["public"]["Enums"]["theme_status"]
+          tokens?: Json
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "themes_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "themes_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_theme_preferences: {
+        Row: {
+          theme_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          theme_id?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          theme_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_theme_preferences_theme_id_fkey"
+            columns: ["theme_id"]
+            isOneToOne: false
+            referencedRelation: "themes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_theme_preferences_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       wishlist_items: {
         Row: {
           created_at: string
@@ -1599,6 +1704,9 @@ export type Database = {
           reason: string
         }[]
       }
+      _theme_normalize_tokens: { Args: { p_tokens: Json }; Returns: Json }
+      _theme_token_keys: { Args: never; Returns: string[] }
+      _theme_tokens_valid: { Args: { p_tokens: Json }; Returns: boolean }
       admin_adjust_points: {
         Args: { p_note: string; p_points: number; p_user_id: string }
         Returns: number
@@ -1612,9 +1720,30 @@ export type Database = {
         }
         Returns: number
       }
+      admin_create_theme: {
+        Args: {
+          p_base_mode: string
+          p_description: string
+          p_key: string
+          p_name: string
+          p_radius_btn?: number
+          p_radius_card?: number
+          p_shadow_level?: string
+          p_tokens: Json
+        }
+        Returns: string
+      }
       admin_dashboard_stats: {
         Args: { p_from: string; p_to: string }
         Returns: Json
+      }
+      admin_delete_theme: {
+        Args: { p_id: string; p_move_to?: string }
+        Returns: number
+      }
+      admin_duplicate_theme: {
+        Args: { p_key: string; p_name: string; p_source_id: string }
+        Returns: string
       }
       admin_set_account_status: {
         Args: {
@@ -1623,9 +1752,24 @@ export type Database = {
         }
         Returns: undefined
       }
+      admin_set_default_theme: { Args: { p_id: string }; Returns: undefined }
       admin_set_member_birth_date: {
         Args: { p_birth_date: string; p_user_id: string }
         Returns: undefined
+      }
+      admin_set_theme_status: {
+        Args: {
+          p_id: string
+          p_status: Database["public"]["Enums"]["theme_status"]
+        }
+        Returns: number
+      }
+      admin_theme_usage: {
+        Args: never
+        Returns: {
+          theme_id: string
+          users: number
+        }[]
       }
       admin_update_booking: {
         Args: {
@@ -1648,6 +1792,19 @@ export type Database = {
           p_note?: string
           p_redemption_id: string
           p_status: Database["public"]["Enums"]["redemption_status"]
+        }
+        Returns: undefined
+      }
+      admin_update_theme: {
+        Args: {
+          p_base_mode: string
+          p_description: string
+          p_id: string
+          p_name: string
+          p_radius_btn: number
+          p_radius_card: number
+          p_shadow_level: string
+          p_tokens: Json
         }
         Returns: undefined
       }
@@ -1816,6 +1973,7 @@ export type Database = {
         }[]
       }
       set_my_birth_date: { Args: { p_birth_date: string }; Returns: undefined }
+      set_my_theme: { Args: { p_theme_id: string }; Returns: undefined }
       submit_contact_message: {
         Args: {
           p_email: string
@@ -1877,6 +2035,7 @@ export type Database = {
         | "order"
         | "cancel_return"
         | "adjustment"
+      theme_status: "draft" | "published" | "disabled"
       user_role: "member" | "admin"
     }
     CompositeTypes: {
@@ -2050,6 +2209,7 @@ export const Constants = {
         "cancel_return",
         "adjustment",
       ],
+      theme_status: ["draft", "published", "disabled"],
       user_role: ["member", "admin"],
     },
   },
