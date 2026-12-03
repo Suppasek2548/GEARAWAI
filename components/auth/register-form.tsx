@@ -9,6 +9,7 @@ import { Field, Input } from "@/components/ui/field";
 import { PasswordInput } from "@/components/ui/password-input";
 import { cn } from "@/lib/utils/cn";
 import { useFocusFirstError } from "@/hooks/use-focus-first-error";
+import { GoogleButton, OrDivider } from "./google-button";
 
 function strength(pw: string): { score: number; label: string } {
   let score = 0;
@@ -131,6 +132,10 @@ export function RegisterForm() {
       <Button type="submit" size="lg" loading={pending} className="mt-2 w-full">
         CREATE ACCOUNT
       </Button>
+
+      {/* D-27: sign up with Google — a plain button (type="button"), so it never submits this form */}
+      <OrDivider />
+      <GoogleButton />
 
       <p className="text-center text-sm text-ink-soft">
         มีบัญชีแล้ว?{" "}

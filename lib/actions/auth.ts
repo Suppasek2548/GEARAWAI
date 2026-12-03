@@ -5,6 +5,8 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { hasRecoverySession, RECOVERY_COOKIE } from "@/lib/auth/recovery";
 import { resolveSiteUrl } from "@/lib/auth/site-url";
+import { oauthNextPath } from "@/lib/auth/oauth";
+import { getSupabaseEnv } from "@/lib/supabase/env";
 import {
   fieldErrors,
   forgotPasswordSchema,
@@ -108,6 +110,70 @@ export async function logoutAction() {
   const supabase = await createClient();
   await supabase.auth.signOut();
   redirect("/");
+}
+
+/* ------------------------------------------------------------------ */
+/* Continue with Google (D-27) — Supabase Auth OAuth, PKCE             */
+/* ------------------------------------------------------------------ */
+
+export type GoogleSignInResult = { ok: false; message: string };
+
+const GOOGLE_UNAVAILABLE = "ยังเข้าสู่ระบบด้วย Google ไม่ได้ในขณะนี้ กรุณาใช้อีเมลและรหัสผ่าน";
+
+/**
+ * Starts the Google sign-in. Runs on the server so the PKCE verifier cookie is written for this site, and the
+ * return URL comes only from resolveSiteUrl() (D-25) — never from request headers. Google and Supabase handle
+ * the account; the existing sign-up trigger creates the member profile (role always 'member', R-07). The
+ * Google client secret lives only in the Supabase Dashboard.
+ */
+export async function signInWithGoogleAction(rawRedirect: string): Promise<GoogleSignInResult> {
+  const site = resolveSiteUrl(process.env);
+  if (!site.ok) {
+    console.error(`[google-login] not started: ${site.reason}`);
+    return {
+      ok: false,
+      message:
+        site.reason === "PREVIEW_DISABLED"
+          ? "การเข้าสู่ระบบด้วย Google ปิดใช้งานในเวอร์ชันทดสอบนี้"
+          : GOOGLE_UNAVAILABLE,
+    };
+  }
+
+  const { url: supabaseUrl, anonKey } = getSupabaseEnv();
+  const supabaseOrigin = new URL(supabaseUrl).origin;
+
+  // Is the Google provider switched on in Supabase? Otherwise the browser would land on a raw JSON error page.
+  try {
+    const res = await fetch(`${supabaseOrigin}/auth/v1/settings`, {
+      headers: { apikey: anonKey },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+    const settings = (await res.json()) as { external?: { google?: boolean } };
+    if (res.ok && settings.external?.google === false) {
+      console.error("[google-login] not started: provider disabled in Supabase");
+      return { ok: false, message: GOOGLE_UNAVAILABLE };
+    }
+  } catch {
+    // could not check — carry on; Supabase still refuses a disabled provider on its own page
+  }
+
+  const next = oauthNextPath(rawRedirect); // "" = the callback picks /admin or /dashboard from the database
+  const callback = new URL("/auth/callback", site.url);
+  callback.searchParams.set("flow", "oauth");
+  if (next) callback.searchParams.set("next", next);
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: callback.toString(), queryParams: { prompt: "select_account" } },
+  });
+  // Only ever send the browser to this project's own Supabase authorize endpoint
+  if (error || !data?.url || !data.url.startsWith(`${supabaseOrigin}/auth/v1/authorize`)) {
+    console.error(`[google-login] not started: ${error?.code ?? "unexpected authorize url"}`);
+    return { ok: false, message: "เชื่อมต่อ Google ไม่สำเร็จ กรุณาลองใหม่อีกครั้ง" };
+  }
+  redirect(data.url);
 }
 
 /* ------------------------------------------------------------------ */

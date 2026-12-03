@@ -10,6 +10,7 @@ import { Field, Input } from "@/components/ui/field";
 import { PasswordInput } from "@/components/ui/password-input";
 import { useFocusFirstError } from "@/hooks/use-focus-first-error";
 import { ForgotPasswordDialog } from "./forgot-password-dialog";
+import { GoogleButton, OrDivider } from "./google-button";
 
 export function LoginForm() {
   const searchParams = useSearchParams();
@@ -84,6 +85,10 @@ export function LoginForm() {
         <Button type="submit" size="lg" loading={pending} className="mt-2 w-full">
           LOGIN
         </Button>
+
+        {/* D-27: Google sign-in — a plain button (type="button"), so it never submits this form */}
+        <OrDivider />
+        <GoogleButton redirectTo={redirectTo} urlError={searchParams.get("error")} />
 
         <p className="text-center text-sm text-ink-soft">
           ยังไม่มีบัญชี?{" "}
