@@ -1,73 +1,78 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Check, Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { Check, Palette } from "lucide-react";
+import { toast } from "sonner";
 import { cn } from "@/lib/utils/cn";
-import { THEME_COLORS, THEME_EVENT, THEME_KEY, type ThemeMode, type ThemePref } from "@/lib/theme";
+import {
+  THEME_EVENT,
+  currentThemePref,
+  resolveTheme,
+  setAccountTheme,
+  setGuestTheme,
+  themeConfig,
+  type ThemeScope,
+} from "@/lib/theme";
+import type { ThemeConfig } from "@/lib/theme-tokens";
+import { setMyThemeAction } from "@/lib/actions/themes";
 
-const OPTIONS: { pref: ThemePref; label: string; icon: LucideIcon }[] = [
-  { pref: "light", label: "Light", icon: Sun },
-  { pref: "dark", label: "Dark", icon: Moon },
-  { pref: "system", label: "System", icon: Monitor },
-];
+type State = { cfg: ThemeConfig | null; pref: string; scope: ThemeScope };
 
-function systemMode(): ThemeMode {
-  try {
-    return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-  } catch {
-    return "dark";
-  }
-}
-
-/** Resolve + write the theme on <html>, remember it, and tell every other toggle on the page. */
-function applyTheme(pref: ThemePref, persist: boolean) {
-  const mode = pref === "system" ? systemMode() : pref;
-  const root = document.documentElement;
-  root.setAttribute("data-theme", mode);
-  root.setAttribute("data-theme-pref", pref);
-  document
-    .querySelectorAll('meta[name="theme-color"]')
-    .forEach((m) => m.setAttribute("content", THEME_COLORS[mode]));
-  if (persist) {
-    try {
-      localStorage.setItem(THEME_KEY, pref);
-    } catch {
-      // private mode / storage blocked — the choice still applies to this page
-    }
-    window.dispatchEvent(new CustomEvent<ThemePref>(THEME_EVENT, { detail: pref }));
-  }
-}
-
-function useThemePref() {
-  const [pref, setPref] = useState<ThemePref>("dark");
+/** Published themes + the current choice, kept in step with <html> (other switchers, ThemeSync). */
+function useThemeChoice() {
+  const [state, setState] = useState<State>({ cfg: null, pref: "", scope: "guest" });
+  const [, startTransition] = useTransition();
 
   useEffect(() => {
-    const read = () => {
-      const p = document.documentElement.getAttribute("data-theme-pref");
-      setPref(p === "light" || p === "system" ? p : "dark");
-    };
+    const read = () => setState({ cfg: themeConfig(), ...currentThemePref() });
     read();
-    applyTheme((document.documentElement.getAttribute("data-theme-pref") as ThemePref) || "dark", false); // sync theme-color meta
-    const onChange = () => read();
-    window.addEventListener(THEME_EVENT, onChange);
-    // "System": follow Windows / the browser when it switches between light and dark
-    const mq = window.matchMedia("(prefers-color-scheme: light)");
-    const onSystem = () => {
-      if (document.documentElement.getAttribute("data-theme-pref") === "system") applyTheme("system", false);
-    };
-    mq.addEventListener("change", onSystem);
-    return () => {
-      window.removeEventListener(THEME_EVENT, onChange);
-      mq.removeEventListener("change", onSystem);
-    };
+    window.addEventListener(THEME_EVENT, read);
+    return () => window.removeEventListener(THEME_EVENT, read);
   }, []);
 
-  return [pref, (p: ThemePref) => applyTheme(p, true)] as const;
+  /** "" = follow the site Default. Signed in: applied at once, saved to the account, rolled back on error. */
+  const choose = (pref: string) => {
+    const { pref: before, scope } = currentThemePref();
+    if (scope === "guest") return setGuestTheme(pref);
+    setAccountTheme(pref);
+    startTransition(async () => {
+      const res = await setMyThemeAction(pref);
+      if (!res.ok) {
+        setAccountTheme(before);
+        toast.error(res.message);
+      }
+    });
+  };
+
+  return [state, choose] as const;
+}
+
+function Swatch({ canvas, accent }: { canvas: string; accent: string }) {
+  return (
+    <span
+      aria-hidden
+      className="relative inline-block size-5 shrink-0 rounded-full border border-line"
+      style={{ background: canvas }}
+    >
+      <span className="absolute right-0 bottom-0 size-2.5 rounded-full" style={{ background: accent }} />
+    </span>
+  );
+}
+
+type Item = { pref: string; label: string; hint?: string; canvas: string; accent: string };
+
+function items(cfg: ThemeConfig): Item[] {
+  const def = resolveTheme(cfg, null);
+  return [
+    { pref: "", label: "ค่าเริ่มต้นของเว็บไซต์", hint: `ตอนนี้: ${def.n}`, canvas: def.c, accent: def.a },
+    ...cfg.t.map((o) => ({ pref: o.k, label: o.n, canvas: o.c, accent: o.a })),
+  ];
 }
 
 /**
- * Light / Dark / System switch (D-28). `variant="menu"`: icon button + small menu for the header bars.
- * `variant="inline"`: three labelled buttons for the mobile drawer.
+ * Theme switcher (D-30): the Published themes and "site default". Guests: saved on this device only.
+ * Signed in: saved to the account (set_my_theme), so it follows the user to other devices.
+ * `variant="menu"`: icon button + menu for the header bars. `variant="inline"`: a list for the mobile drawer.
  */
 export function ThemeToggle({
   variant = "menu",
@@ -76,7 +81,7 @@ export function ThemeToggle({
   variant?: "menu" | "inline";
   className?: string;
 }) {
-  const [pref, choose] = useThemePref();
+  const [{ cfg, pref }, choose] = useThemeChoice();
   const [open, setOpen] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
 
@@ -94,7 +99,10 @@ export function ThemeToggle({
     };
   }, [open]);
 
-  const current = OPTIONS.find((o) => o.pref === pref) ?? OPTIONS[1];
+  const list = cfg ? items(cfg) : [];
+  // a saved theme that is no longer Published shows as "site default", which is what the page displays
+  const active = list.some((i) => i.pref === pref) ? pref : "";
+  const currentName = cfg ? resolveTheme(cfg, pref || null).n : "";
 
   if (variant === "inline") {
     return (
@@ -103,24 +111,28 @@ export function ThemeToggle({
         <div
           role="radiogroup"
           aria-label="เลือกธีม"
-          className="grid grid-cols-3 gap-1 rounded-btn border border-line p-1"
+          className="flex flex-col gap-1 rounded-btn border border-line p-1"
         >
-          {OPTIONS.map(({ pref: p, label, icon: Icon }) => (
+          {list.map((i) => (
             <button
-              key={p}
+              key={i.pref || "default"}
               type="button"
               role="radio"
-              aria-checked={pref === p}
-              onClick={() => choose(p)}
+              aria-checked={active === i.pref}
+              onClick={() => choose(i.pref)}
               className={cn(
-                "inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-btn text-sm transition-colors",
-                pref === p
+                "flex min-h-10 cursor-pointer items-center gap-2.5 rounded-btn px-3 py-1.5 text-left text-sm transition-colors",
+                active === i.pref
                   ? "bg-elevated font-semibold text-ink"
                   : "text-ink-soft hover:bg-elevated hover:text-ink",
               )}
             >
-              <Icon className="size-4" aria-hidden />
-              {label}
+              <Swatch canvas={i.canvas} accent={i.accent} />
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="truncate">{i.label}</span>
+                {i.hint && <span className="truncate text-xs font-normal text-ink-muted">{i.hint}</span>}
+              </span>
+              {active === i.pref && <Check className="size-4 text-link" aria-hidden />}
             </button>
           ))}
         </div>
@@ -134,40 +146,40 @@ export function ThemeToggle({
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={`ธีม: ${current.label}`}
-        title={`ธีม: ${current.label}`}
+        aria-label={currentName ? `ธีม: ${currentName}` : "ธีม"}
+        title={currentName ? `ธีม: ${currentName}` : "ธีม"}
         onClick={() => setOpen((v) => !v)}
         className="inline-flex size-11 cursor-pointer items-center justify-center rounded-btn text-ink hover:bg-elevated"
       >
-        {/* all three icons render; CSS shows the one matching <html data-theme-pref>, so it is right before hydration */}
-        {OPTIONS.map(({ pref: p, icon: Icon }) => (
-          <Icon key={p} data-theme-icon={p} className="size-5" aria-hidden />
-        ))}
+        <Palette className="size-5" aria-hidden />
       </button>
       {open && (
         <div
           role="menu"
           aria-label="เลือกธีม"
-          className="absolute top-full right-0 z-50 mt-2 w-40 rounded-card border border-line bg-dropdown p-1.5 shadow-xl"
+          className="absolute top-full right-0 z-50 mt-2 w-64 rounded-card border border-line bg-dropdown p-1.5 shadow-xl"
         >
-          {OPTIONS.map(({ pref: p, label, icon: Icon }) => (
+          {list.map((i) => (
             <button
-              key={p}
+              key={i.pref || "default"}
               type="button"
               role="menuitemradio"
-              aria-checked={pref === p}
+              aria-checked={active === i.pref}
               onClick={() => {
-                choose(p);
+                choose(i.pref);
                 setOpen(false);
               }}
               className={cn(
-                "flex w-full cursor-pointer items-center gap-2.5 rounded-btn px-3 py-2 text-sm transition-colors hover:bg-elevated",
-                pref === p ? "font-semibold text-ink" : "text-ink-soft",
+                "flex w-full cursor-pointer items-center gap-2.5 rounded-btn px-3 py-2 text-left text-sm transition-colors hover:bg-elevated",
+                active === i.pref ? "font-semibold text-ink" : "text-ink-soft",
               )}
             >
-              <Icon className="size-4" aria-hidden />
-              <span className="flex-1 text-left">{label}</span>
-              {pref === p && <Check className="size-4 text-link" aria-hidden />}
+              <Swatch canvas={i.canvas} accent={i.accent} />
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="truncate">{i.label}</span>
+                {i.hint && <span className="truncate text-xs font-normal text-ink-muted">{i.hint}</span>}
+              </span>
+              {active === i.pref && <Check className="size-4 text-link" aria-hidden />}
             </button>
           ))}
         </div>

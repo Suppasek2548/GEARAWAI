@@ -1973,7 +1973,7 @@ export type Database = {
         }[]
       }
       set_my_birth_date: { Args: { p_birth_date: string }; Returns: undefined }
-      set_my_theme: { Args: { p_theme_id: string }; Returns: undefined }
+      set_my_theme: { Args: { p_theme_id: string | null }; Returns: undefined }
       submit_contact_message: {
         Args: {
           p_email: string

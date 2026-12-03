@@ -45,6 +45,20 @@ const MESSAGES: Record<string, string> = {
   PAYMENT_NOT_FOUND: "ไม่พบรายการแจ้งชำระ",
   INVALID_PAYMENT_STATUS: "รายการแจ้งชำระนี้ถูกตรวจสอบไปแล้ว",
   BIRTHDAY_COUPON_UNAVAILABLE: "สิทธิพิเศษวันเกิดปิดให้บริการชั่วคราว",
+  // Theme Management (D-30)
+  THEME_NOT_AVAILABLE: "ธีมนี้ไม่เปิดให้ใช้งานแล้ว กรุณาเลือกธีมอื่น",
+  THEME_NOT_FOUND: "ไม่พบธีมนี้ อาจถูกลบไปแล้ว",
+  THEME_LIMIT: "มีธีมครบ 5 ธีมแล้ว กรุณาลบธีมเดิมก่อนสร้างใหม่",
+  THEME_KEY_TAKEN: "รหัสธีมนี้ถูกใช้แล้ว กรุณาตั้งรหัสอื่น",
+  THEME_KEY_LOCKED: "เปลี่ยนรหัสธีมไม่ได้",
+  THEME_INVALID_TOKENS: "ค่าสีไม่ครบหรือไม่ถูกต้อง (ต้องเป็นรูปแบบ #RRGGBB)",
+  THEME_INVALID_INPUT: "ข้อมูลธีมไม่ถูกต้อง กรุณาตรวจสอบชื่อ ความโค้ง และระดับเงา",
+  THEME_INVALID_STATUS: "สถานะธีมไม่ถูกต้อง",
+  THEME_SYSTEM_LOCKED: "ธีมระบบ (Original Dark) แก้ไข ปิด หรือลบไม่ได้ ใช้ Duplicate เพื่อสร้างธีมใหม่",
+  THEME_DEFAULT_LOCKED: "ธีม Default ปิดหรือลบไม่ได้ กรุณาตั้งธีมอื่นเป็น Default ก่อน",
+  THEME_DEFAULT_RPC_ONLY: "เปลี่ยนธีม Default ได้จากเมนูตั้งค่าธีมเท่านั้น",
+  THEME_NOT_PUBLISHED: "ต้อง Publish ธีมก่อนจึงจะตั้งเป็น Default ได้",
+  THEME_MOVE_TARGET_INVALID: "ธีมปลายทางต้องเป็นธีมอื่นที่ Publish อยู่",
 };
 
 export const GENERIC_ERROR = "เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง";

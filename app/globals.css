@@ -125,8 +125,9 @@
   }
 
   /*
-   * Premium Minimal Light Mode (D-28) — only when the user picked Light (or System + a light OS).
-   * Dark stays the default: no data-theme / data-theme="dark" uses the @theme values above.
+   * Premium Minimal Light Mode (D-28). Since D-30 every non-system Published theme, this one included, is also
+   * emitted from the database by components/layout/theme-head.tsx (unlayered, so it wins); this block is the
+   * fallback when the database cannot be read. Dark stays the default: data-theme="dark" uses @theme above.
    */
   :root[data-theme="light"] {
     color-scheme: light;
@@ -168,16 +169,6 @@
   /* Card / menu / dialog shadow comes from the theme (none in Dark); utilities such as shadow-2xl still win */
   .rounded-card:is(.bg-card, .bg-dropdown, .bg-modal) {
     box-shadow: var(--shadow-card);
-  }
-
-  /* Theme button icon follows <html data-theme-pref> (set before first paint), not React state */
-  [data-theme-icon] {
-    display: none;
-  }
-  :root:not([data-theme-pref="light"], [data-theme-pref="system"]) [data-theme-icon="dark"],
-  :root[data-theme-pref="light"] [data-theme-icon="light"],
-  :root[data-theme-pref="system"] [data-theme-icon="system"] {
-    display: block;
   }
 
   /* inside a dark-scoped area the text colour must follow the scope, not the page */
