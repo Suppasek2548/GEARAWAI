@@ -15,6 +15,7 @@ import {
   Mail,
   Megaphone,
   Package,
+  Palette,
   ReceiptText,
   Settings,
   Tags,
@@ -34,7 +35,7 @@ export type AdminCounts = {
 };
 type Item = { href: string; label: string; icon: LucideIcon; exact?: boolean; badge?: keyof AdminCounts };
 
-// ADMIN_DESIGN §2 — 17 menus from SPEC §6 + Stock, grouped
+// ADMIN_DESIGN §2 — 17 menus from SPEC §6 + Stock + Themes (D-30), grouped
 const GROUPS: { title: string | null; items: Item[] }[] = [
   { title: null, items: [{ href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true }] },
   {
@@ -81,6 +82,7 @@ const GROUPS: { title: string | null; items: Item[] }[] = [
     title: "Content",
     items: [
       { href: "/admin/messages", label: "Contact Messages", icon: Mail, badge: "messages" },
+      { href: "/admin/themes", label: "Themes", icon: Palette }, // D-30
       { href: "/admin/settings", label: "Settings", icon: Settings },
     ],
   },

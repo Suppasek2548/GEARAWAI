@@ -158,19 +158,151 @@ export function isRenderableTheme<R extends ThemeRow>(
   );
 }
 
+/** The look of one theme, without its identity (the Admin editor previews unsaved values with this). */
+export type ThemeLook = {
+  base_mode: ThemeBaseMode;
+  tokens: ThemeTokens;
+  radius_card: number;
+  radius_btn: number;
+  shadow_level: string;
+};
+
+/**
+ * CSS custom properties for one theme, as [property, value] pairs. themeCss() writes them into the stylesheet;
+ * the Admin live preview sets the same pairs as inline styles on a wrapper, so the preview is the real thing.
+ */
+export function themeDeclarations(r: ThemeLook): [string, string][] {
+  const fx = effectShadows(r.base_mode, r.tokens);
+  return [
+    ...THEME_TOKEN_KEYS.map((k): [string, string] => [`--color-${k}`, r.tokens[k]]),
+    ["--radius-card", `${r.radius_card}px`],
+    ["--radius-btn", `${r.radius_btn}px`],
+    ["--shadow-card", CARD_SHADOWS[r.base_mode][r.shadow_level as ThemeShadowLevel]],
+    ["--shadow-glow", fx.glow],
+    ["--shadow-action-hover", fx.actionHover],
+  ];
+}
+
 /** CSS for one theme. Values are validated hex / integers, so nothing user-typed reaches the stylesheet raw. */
 export function themeCss(r: ThemeRow & { tokens: ThemeTokens; base_mode: ThemeBaseMode }): string {
-  const fx = effectShadows(r.base_mode, r.tokens);
-  const decls = [
-    `color-scheme:${r.base_mode}`,
-    ...THEME_TOKEN_KEYS.map((k) => `--color-${k}:${r.tokens[k]}`),
-    `--radius-card:${r.radius_card}px`,
-    `--radius-btn:${r.radius_btn}px`,
-    `--shadow-card:${CARD_SHADOWS[r.base_mode][r.shadow_level as ThemeShadowLevel]}`,
-    `--shadow-glow:${fx.glow}`,
-    `--shadow-action-hover:${fx.actionHover}`,
-  ];
+  const decls = [`color-scheme:${r.base_mode}`, ...themeDeclarations(r).map(([p, v]) => `${p}:${v}`)];
   return `:root[data-theme="${r.key}"]{${decls.join(";")}}`;
+}
+
+/* ---------------- Theme Editor helpers (Admin, Phase E) ---------------- */
+
+/** Editor groups and Thai labels, in contract order. Every contract key appears exactly once (tested). */
+export const THEME_TOKEN_GROUPS: { title: string; tokens: { key: ThemeTokenKey; label: string }[] }[] = [
+  {
+    title: "Background",
+    tokens: [
+      { key: "canvas", label: "พื้นหลังหลัก (Main Background)" },
+      { key: "canvas-alt", label: "พื้นหลังรอง (แถบสลับ)" },
+      { key: "surface", label: "Surface (Header / Sidebar)" },
+      { key: "elevated", label: "Elevated Surface (Hover / Skeleton)" },
+      { key: "line", label: "เส้นขอบและเส้นแบ่ง" },
+    ],
+  },
+  {
+    title: "Typography",
+    tokens: [
+      { key: "ink", label: "ตัวอักษรหลัก" },
+      { key: "ink-soft", label: "ตัวอักษรรอง" },
+      { key: "ink-muted", label: "ตัวอักษรจาง" },
+      { key: "on-primary", label: "ตัวอักษรบนสี Primary / ปุ่มรอง" },
+      { key: "on-accent", label: "ตัวอักษรบนสี Accent" },
+    ],
+  },
+  {
+    title: "Brand",
+    tokens: [
+      { key: "brand-primary", label: "Primary" },
+      { key: "primary-hover", label: "Primary Hover" },
+      { key: "brand-secondary", label: "Secondary" },
+      { key: "brand-accent", label: "Accent" },
+      { key: "highlight", label: "Highlight (ราคา / คะแนน)" },
+      { key: "highlight-bg", label: "พื้น Highlight (รายการที่เลือก / Badge)" },
+      { key: "on-highlight", label: "ตัวอักษรบนพื้น Highlight" },
+    ],
+  },
+  {
+    title: "Components",
+    tokens: [
+      { key: "card", label: "พื้นการ์ด" },
+      { key: "card-border", label: "ขอบการ์ด" },
+      { key: "action", label: "ปุ่มหลัก (Primary Button)" },
+      { key: "action-hover", label: "ปุ่มหลักเมื่อชี้" },
+      { key: "on-action", label: "ตัวอักษรบนปุ่มหลัก" },
+      { key: "btn-secondary", label: "ปุ่มรอง (Secondary Button)" },
+      { key: "input", label: "พื้นช่องกรอก" },
+      { key: "input-border", label: "ขอบช่องกรอก" },
+      { key: "input-text", label: "ตัวอักษรในช่องกรอก" },
+      { key: "focus", label: "Focus Ring" },
+      { key: "dropdown", label: "พื้นเมนู Dropdown" },
+      { key: "modal", label: "พื้นหน้าต่าง Modal" },
+      { key: "link", label: "ลิงก์และไอคอน" },
+    ],
+  },
+  {
+    title: "Status",
+    tokens: [
+      { key: "success", label: "Success" },
+      { key: "warning", label: "Warning" },
+      { key: "danger", label: "Danger" },
+      { key: "info", label: "Info" },
+    ],
+  },
+];
+
+const channel = (v: number) => {
+  const c = v / 255;
+  return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+};
+const luminance = (hex: string) =>
+  0.2126 * channel(parseInt(hex.slice(1, 3), 16)) +
+  0.7152 * channel(parseInt(hex.slice(3, 5), 16)) +
+  0.0722 * channel(parseInt(hex.slice(5, 7), 16));
+
+/** WCAG 2.x contrast ratio of two #rrggbb colours (1–21). */
+export function contrastRatio(a: string, b: string): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/**
+ * Text / background pairs the UI really draws, with the WCAG minimum for each: 4.5 for normal text, 3 for
+ * muted hints and non-text parts (focus ring). Only warnings — the Admin can still save.
+ */
+export const THEME_CONTRAST_PAIRS: { fg: ThemeTokenKey; bg: ThemeTokenKey; min: number; label: string }[] = [
+  { fg: "ink", bg: "canvas", min: 4.5, label: "ตัวอักษรหลักบนพื้นหลังหลัก" },
+  { fg: "ink", bg: "card", min: 4.5, label: "ตัวอักษรหลักบนการ์ด" },
+  { fg: "ink-soft", bg: "card", min: 4.5, label: "ตัวอักษรรองบนการ์ด" },
+  { fg: "ink-soft", bg: "canvas", min: 4.5, label: "ตัวอักษรรองบนพื้นหลังหลัก" },
+  { fg: "ink-muted", bg: "card", min: 3, label: "ตัวอักษรจางบนการ์ด" },
+  { fg: "ink", bg: "surface", min: 4.5, label: "ตัวอักษรหลักบน Surface" },
+  { fg: "ink", bg: "modal", min: 4.5, label: "ตัวอักษรใน Modal" },
+  { fg: "ink", bg: "dropdown", min: 4.5, label: "ตัวอักษรในเมนู Dropdown" },
+  { fg: "link", bg: "card", min: 4.5, label: "ลิงก์บนการ์ด" },
+  { fg: "link", bg: "canvas", min: 4.5, label: "ลิงก์บนพื้นหลังหลัก" },
+  { fg: "highlight", bg: "card", min: 4.5, label: "Highlight (ราคา) บนการ์ด" },
+  { fg: "on-action", bg: "action", min: 4.5, label: "ตัวอักษรบนปุ่มหลัก" },
+  { fg: "on-action", bg: "action-hover", min: 4.5, label: "ตัวอักษรบนปุ่มหลักเมื่อชี้" },
+  { fg: "on-primary", bg: "brand-primary", min: 4.5, label: "ตัวอักษรบนสี Primary" },
+  { fg: "on-primary", bg: "btn-secondary", min: 4.5, label: "ตัวอักษรบนปุ่มรอง" },
+  { fg: "on-accent", bg: "brand-accent", min: 4.5, label: "ข้อความที่ลากเลือก (บนสี Accent)" },
+  { fg: "on-highlight", bg: "highlight-bg", min: 4.5, label: "ตัวอักษรบนพื้น Highlight" },
+  { fg: "input-text", bg: "input", min: 4.5, label: "ตัวอักษรในช่องกรอก" },
+  { fg: "focus", bg: "canvas", min: 3, label: "Focus Ring บนพื้นหลังหลัก" },
+  { fg: "success", bg: "card", min: 3, label: "Success บนการ์ด" },
+  { fg: "warning", bg: "card", min: 3, label: "Warning บนการ์ด" },
+  { fg: "danger", bg: "card", min: 3, label: "Danger บนการ์ด" },
+];
+
+/** Pairs below their minimum, worst first. */
+export function contrastWarnings(tokens: ThemeTokens) {
+  return THEME_CONTRAST_PAIRS.map((p) => ({ ...p, ratio: contrastRatio(tokens[p.fg], tokens[p.bg]) }))
+    .filter((p) => p.ratio < p.min)
+    .sort((a, b) => a.ratio / a.min - b.ratio / b.min);
 }
 
 /** Published rows (any order) → stylesheet + script config. The Default is listed first, then by name. */
