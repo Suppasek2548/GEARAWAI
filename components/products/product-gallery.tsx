@@ -24,7 +24,7 @@ export function ProductGallery({ images, name }: { images: { url: string; alt: s
       <button
         type="button"
         onClick={() => current && setZoom(true)}
-        className="group relative cursor-zoom-in overflow-hidden rounded-card border border-line bg-surface p-6"
+        className="group relative cursor-zoom-in overflow-hidden rounded-card border border-card-border bg-card p-6"
         aria-label={`ขยายภาพ ${name}`}
       >
         <ProductImage
@@ -51,7 +51,7 @@ export function ProductGallery({ images, name }: { images: { url: string; alt: s
                 aria-current={i === active}
                 className={cn(
                   "size-20 cursor-pointer overflow-hidden rounded-btn border bg-surface p-1",
-                  i === active ? "border-brand-lime" : "border-line hover:border-brand-accent",
+                  i === active ? "border-highlight-bg" : "border-line hover:border-brand-accent",
                 )}
               >
                 <ProductImage src={img.url} alt="" sizes="80px" className="size-full" />
@@ -69,7 +69,7 @@ export function ProductGallery({ images, name }: { images: { url: string; alt: s
           setZoom(false);
         }}
         onClick={(e) => e.target === ref.current && setZoom(false)}
-        className="m-auto w-[calc(100%-2rem)] max-w-3xl rounded-card border border-line bg-surface p-4 backdrop:bg-canvas/90"
+        className="m-auto w-[calc(100%-2rem)] max-w-3xl rounded-card border border-line bg-modal p-4 backdrop:bg-canvas/90"
       >
         <button
           type="button"

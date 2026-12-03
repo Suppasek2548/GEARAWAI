@@ -88,7 +88,7 @@ export function ProfileForm({
     });
 
   return (
-    <div className="flex flex-col gap-6 rounded-card border border-line bg-surface p-6">
+    <div className="flex flex-col gap-6 rounded-card border border-card-border bg-card p-6">
       <div className="flex flex-wrap items-center gap-4">
         <MemberAvatar name={profile.fullName} url={avatar} />
         <div className="flex flex-col gap-2">

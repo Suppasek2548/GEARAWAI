@@ -48,7 +48,7 @@ async function OrderList() {
           <li key={o.id}>
             <Link
               href={`/dashboard/orders/${o.order_number}`}
-              className="flex flex-col gap-3 rounded-card border border-line bg-surface p-4 transition-colors hover:border-brand-accent sm:flex-row sm:items-center"
+              className="flex flex-col gap-3 rounded-card border border-card-border bg-card p-4 transition-colors hover:border-brand-accent sm:flex-row sm:items-center"
             >
               <ProductImage
                 src={first?.product_image_url ?? null}

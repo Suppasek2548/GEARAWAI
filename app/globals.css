@@ -53,8 +53,29 @@
   --color-action-hover: #e3ef4f;
   --color-on-action: #0a0b1e;
   --color-focus: #e3ef4f; /* focus ring / focused input border */
-  --color-link: #5882e8; /* accent-coloured text, links and icons (was text-link) */
+  --color-link: #5882e8; /* accent-coloured text, links and icons (was text-brand-accent) */
   --shadow-action-hover: 0 0 16px rgb(227 239 79 / 0.35);
+
+  /*
+   * Component roles — the theme token contract (Theme Management, Phase A). Each DARK value is exactly the
+   * colour that part used before, so Dark renders the same; a theme only has to set these to restyle it.
+   * Always literal values (never var()): a var() here resolves once at :root, so scopes such as
+   * .scheme-dark and .print-sheet must re-declare every token they change.
+   */
+  --color-canvas-alt: #12143a; /* alternating section band (was bg-surface) */
+  --color-on-accent: #ffffff; /* text on brand-accent fills (text selection) */
+  --color-primary-hover: #1f06ac; /* hover for brand-primary fills */
+  --color-highlight-bg: #e3ef4f; /* selected state + badge fill / border (was bg-/border-brand-lime) */
+  --color-card: #12143a;
+  --color-card-border: #2a2f6b;
+  --color-btn-secondary: #0f42c0;
+  --color-input: #0a0b1e;
+  --color-input-border: #2a2f6b;
+  --color-input-text: #ffffff;
+  --color-dropdown: #12143a;
+  --color-modal: #12143a;
+  --color-info: #5882e8;
+  --shadow-card: none;
 }
 
 /*
@@ -80,8 +101,22 @@
   --color-on-action: #0a0b1e;
   --color-focus: #e3ef4f;
   --color-link: #5882e8;
+  --color-canvas-alt: #12143a;
+  --color-on-accent: #ffffff;
+  --color-primary-hover: #1f06ac;
+  --color-highlight-bg: #e3ef4f;
+  --color-card: #12143a;
+  --color-card-border: #2a2f6b;
+  --color-btn-secondary: #0f42c0;
+  --color-input: #0a0b1e;
+  --color-input-border: #2a2f6b;
+  --color-input-text: #ffffff;
+  --color-dropdown: #12143a;
+  --color-modal: #12143a;
+  --color-info: #5882e8;
   --shadow-glow: 0 0 0 1px #5882e8, 0 0 16px rgb(88 130 232 / 0.35);
   --shadow-action-hover: 0 0 16px rgb(227 239 79 / 0.35);
+  --shadow-card: none;
 }
 
 @layer base {
@@ -113,13 +148,26 @@
     --color-link: #0f42c0; /* #5882e8 is only 3.3:1 as text on #f5f5f5 */
     --shadow-glow: 0 0 0 1px #5882e8, 0 6px 18px rgb(31 6 172 / 0.16);
     --shadow-action-hover: 0 6px 16px rgb(31 6 172 / 0.25);
+    --color-canvas-alt: #ffffff;
+    --color-on-accent: #27272a;
+    --color-primary-hover: #0f42c0;
+    --color-highlight-bg: #e3ef4f;
+    --color-card: #ffffff;
+    --color-card-border: #d4d4d8;
+    --color-btn-secondary: #0f42c0;
+    --color-input: #f5f5f5;
+    --color-input-border: #d4d4d8;
+    --color-input-text: #27272a;
+    --color-dropdown: #ffffff;
+    --color-modal: #ffffff;
+    --color-info: #5882e8;
+    /* white cards lift off the grey canvas with a soft shadow */
+    --shadow-card: 0 1px 2px rgb(24 24 27 / 0.04), 0 4px 12px rgb(24 24 27 / 0.05);
   }
 
-  /* Light: white cards lift off the grey canvas with a soft shadow (utilities such as shadow-2xl still win) */
-  :root[data-theme="light"] .rounded-card.bg-surface {
-    box-shadow:
-      0 1px 2px rgb(24 24 27 / 0.04),
-      0 4px 12px rgb(24 24 27 / 0.05);
+  /* Card / menu / dialog shadow comes from the theme (none in Dark); utilities such as shadow-2xl still win */
+  .rounded-card:is(.bg-card, .bg-dropdown, .bg-modal) {
+    box-shadow: var(--shadow-card);
   }
 
   /* Theme button icon follows <html data-theme-pref> (set before first paint), not React state */
@@ -152,7 +200,7 @@
 
   ::selection {
     background: var(--color-brand-accent);
-    color: var(--color-ink);
+    color: var(--color-on-accent);
   }
 }
 
@@ -197,6 +245,15 @@
   --color-ink-muted: #5d6390;
   --color-warning: #8a5a00;
   --color-danger: #b42318;
+  --color-canvas-alt: #ffffff;
+  --color-on-accent: #0b0b1e;
+  --color-card: #ffffff;
+  --color-card-border: #d5d8e6;
+  --color-input: #ffffff;
+  --color-input-border: #d5d8e6;
+  --color-input-text: #0b0b1e;
+  --color-dropdown: #ffffff;
+  --color-modal: #ffffff;
   background: var(--color-canvas);
   color: var(--color-ink);
 }

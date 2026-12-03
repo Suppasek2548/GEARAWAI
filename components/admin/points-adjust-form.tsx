@@ -27,7 +27,7 @@ export function PointsAdjustForm({
 
   return (
     <form
-      className="grid gap-4 rounded-card border border-line bg-surface p-5 md:grid-cols-4"
+      className="grid gap-4 rounded-card border border-card-border bg-card p-5 md:grid-cols-4"
       onSubmit={(e) => {
         e.preventDefault();
         setError(null);

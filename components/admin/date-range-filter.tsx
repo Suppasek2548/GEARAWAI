@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils/cn";
 const pill = (on: boolean) =>
   cn(
     "inline-flex h-10 items-center rounded-full border px-3 text-sm",
-    on ? "border-brand-lime bg-brand-lime text-on-highlight" : "border-line hover:border-brand-accent",
+    on ? "border-highlight-bg bg-highlight-bg text-on-highlight" : "border-line hover:border-brand-accent",
   );
 
 /** Date filter shared by Dashboard + every Reports tab (ADMIN §4.16 — Thai dates, last day inclusive). */
@@ -41,7 +41,7 @@ export function DateRangeFilter({
   ] as const;
 
   return (
-    <div className="flex flex-col gap-3 rounded-card border border-line bg-surface p-3 print:hidden">
+    <div className="flex flex-col gap-3 rounded-card border border-card-border bg-card p-3 print:hidden">
       <div className="flex flex-wrap items-end gap-2">
         <nav aria-label="ช่วงวันที่" className="flex flex-wrap gap-2">
           {presets.map(([k, l]) => (
@@ -68,7 +68,7 @@ export function DateRangeFilter({
               name="from"
               required
               defaultValue={range.from}
-              className="h-10 rounded-btn border border-line bg-canvas px-2"
+              className="h-10 rounded-btn border border-input-border bg-input px-2"
             />
           </label>
           <label className="flex flex-col gap-1">
@@ -78,7 +78,7 @@ export function DateRangeFilter({
               name="to"
               required
               defaultValue={range.to}
-              className="h-10 rounded-btn border border-line bg-canvas px-2"
+              className="h-10 rounded-btn border border-input-border bg-input px-2"
             />
           </label>
           <button type="submit" className={cn(pill(range.preset === "custom"), "cursor-pointer")}>

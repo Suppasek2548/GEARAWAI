@@ -78,7 +78,7 @@ export function MediaLibrary({
             id="upload-category"
             value={category}
             onChange={(e) => setCategory(e.target.value as MediaCategory)}
-            className="h-10 rounded-btn border border-line bg-canvas px-2 text-sm text-ink"
+            className="h-10 rounded-btn border border-input-border bg-input px-2 text-sm text-input-text"
           >
             {MEDIA_CATEGORIES.map((c) => (
               <option key={c} value={c}>
@@ -88,7 +88,7 @@ export function MediaLibrary({
           </select>
           <label
             className={cn(
-              "inline-flex h-10 cursor-pointer items-center rounded-btn bg-brand-lime px-4 text-sm font-semibold text-on-highlight",
+              "inline-flex h-10 cursor-pointer items-center rounded-btn bg-highlight-bg px-4 text-sm font-semibold text-on-highlight",
               uploading && "pointer-events-none opacity-60",
             )}
           >
@@ -117,7 +117,7 @@ export function MediaLibrary({
           {items.map((m) => (
             <li
               key={m.id}
-              className="flex flex-col gap-2 rounded-card border border-line bg-surface p-2 text-xs"
+              className="flex flex-col gap-2 rounded-card border border-card-border bg-card p-2 text-xs"
             >
               <div className="relative mx-auto size-40 max-w-full overflow-hidden rounded-btn bg-canvas">
                 <Image src={m.url} alt={m.alt ?? m.fileName} fill sizes="160px" className="object-contain" />
@@ -199,7 +199,7 @@ export function MediaLibrary({
               value={editAlt}
               onChange={(e) => setEditAlt(e.target.value)}
               maxLength={200}
-              className="h-11 rounded-btn border border-line bg-canvas px-3 text-ink"
+              className="h-11 rounded-btn border border-input-border bg-input px-3 text-input-text"
             />
             <label htmlFor="edit-cat" className="text-sm text-ink-soft">
               หมวดภาพ
@@ -208,7 +208,7 @@ export function MediaLibrary({
               id="edit-cat"
               value={editCat}
               onChange={(e) => setEditCat(e.target.value as MediaCategory)}
-              className="h-11 rounded-btn border border-line bg-canvas px-2 text-ink"
+              className="h-11 rounded-btn border border-input-border bg-input px-2 text-input-text"
             >
               {MEDIA_CATEGORIES.map((c) => (
                 <option key={c} value={c}>

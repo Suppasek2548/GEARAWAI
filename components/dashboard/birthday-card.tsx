@@ -43,7 +43,7 @@ export function BirthdayCard({ state, discountLabel }: { state: BirthdayCardStat
   return (
     <section
       aria-labelledby="bday-heading"
-      className="relative flex min-h-[220px] w-full max-w-[420px] flex-col justify-between gap-4 overflow-hidden rounded-card border border-brand-lime/40 bg-brand-gradient p-6 scheme-dark"
+      className="relative flex min-h-[220px] w-full max-w-[420px] flex-col justify-between gap-4 overflow-hidden rounded-card border border-highlight-bg/40 bg-brand-gradient p-6 scheme-dark"
     >
       <div className="flex items-start gap-4">
         <span className="flex size-16 shrink-0 items-center justify-center rounded-card bg-canvas/40">
@@ -83,7 +83,7 @@ export function BirthdayCard({ state, discountLabel }: { state: BirthdayCardStat
       {current.kind === "claimed" && (
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2">
-            <code className="flex h-12 w-60 max-w-full items-center justify-center rounded-btn border border-dashed border-brand-lime bg-canvas/60 font-mono text-lg font-bold tracking-wider">
+            <code className="flex h-12 w-60 max-w-full items-center justify-center rounded-btn border border-dashed border-highlight-bg bg-canvas/60 font-mono text-lg font-bold tracking-wider">
               {current.code}
             </code>
             <Button

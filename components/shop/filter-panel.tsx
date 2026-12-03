@@ -159,7 +159,7 @@ function FilterForm({
               value={minText}
               onChange={(e) => setMinText(e.target.value)}
               aria-invalid={Boolean(priceError) || undefined}
-              className="h-10 w-full min-w-0 rounded-btn border border-line bg-canvas px-3 text-sm text-ink placeholder:text-ink-muted aria-invalid:border-danger"
+              className="h-10 w-full min-w-0 rounded-btn border border-input-border bg-input px-3 text-sm text-input-text placeholder:text-ink-muted aria-invalid:border-danger"
             />
             <span className="text-ink-muted">–</span>
             <label className="sr-only" htmlFor={`max-${mode}`}>
@@ -172,7 +172,7 @@ function FilterForm({
               value={maxText}
               onChange={(e) => setMaxText(e.target.value)}
               aria-invalid={Boolean(priceError) || undefined}
-              className="h-10 w-full min-w-0 rounded-btn border border-line bg-canvas px-3 text-sm text-ink placeholder:text-ink-muted aria-invalid:border-danger"
+              className="h-10 w-full min-w-0 rounded-btn border border-input-border bg-input px-3 text-sm text-input-text placeholder:text-ink-muted aria-invalid:border-danger"
             />
           </div>
           {priceError && (
@@ -279,7 +279,7 @@ export function FilterDrawer({
         onClose();
       }}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="m-0 mt-auto h-[90dvh] max-h-[90dvh] w-full max-w-none rounded-t-card border-t border-line bg-surface p-0 text-ink backdrop:bg-canvas/80 backdrop:backdrop-blur-sm md:mt-0 md:h-dvh md:max-h-dvh md:w-[360px] md:rounded-none md:border-t-0 md:border-r"
+      className="m-0 mt-auto h-[90dvh] max-h-[90dvh] w-full max-w-none rounded-t-card border-t border-line bg-modal p-0 text-ink backdrop:bg-canvas/80 backdrop:backdrop-blur-sm md:mt-0 md:h-dvh md:max-h-dvh md:w-[360px] md:rounded-none md:border-t-0 md:border-r"
     >
       <div className="flex h-full flex-col">
         <div className="flex h-14 shrink-0 items-center justify-between border-b border-line px-4">

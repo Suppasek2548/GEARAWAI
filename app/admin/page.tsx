@@ -152,14 +152,14 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/admin">["s
       </section>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <section className="min-w-0 rounded-card border border-line bg-surface p-4">
+        <section className="min-w-0 rounded-card border border-card-border bg-card p-4">
           <h2 className="font-display text-lg font-semibold">
             Sales Overview {range.group === "month" ? "(รายเดือน)" : "(รายวัน)"}
           </h2>
           <p className="mb-3 text-xs text-ink-muted">ตามช่วงวันที่ที่เลือก · ชำระแล้ว/จัดส่ง/สำเร็จ</p>
           <SalesChart rows={d.sales} group={range.group} />
         </section>
-        <section className="min-w-0 rounded-card border border-line bg-surface p-4">
+        <section className="min-w-0 rounded-card border border-card-border bg-card p-4">
           <h2 className="font-display text-lg font-semibold">Top Categories</h2>
           <p className="mb-3 text-xs text-ink-muted">ตามช่วงวันที่ที่เลือก · ชำระแล้ว/จัดส่ง/สำเร็จ</p>
           <CategoryDonut rows={d.categories} size={240} />
@@ -167,7 +167,7 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/admin">["s
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="flex min-w-0 flex-col gap-2 rounded-card border border-line bg-surface p-4">
+        <section className="flex min-w-0 flex-col gap-2 rounded-card border border-card-border bg-card p-4">
           <div>
             <h2 className="font-display text-lg font-semibold">Pending Tasks</h2>
             <p className="text-xs text-ink-muted">งานที่ค้างอยู่ตอนนี้ — ไม่ขึ้นกับช่วงวันที่</p>
@@ -184,7 +184,7 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/admin">["s
             ))}
           </ul>
         </section>
-        <section className="flex min-w-0 flex-col gap-2 rounded-card border border-line bg-surface p-4">
+        <section className="flex min-w-0 flex-col gap-2 rounded-card border border-card-border bg-card p-4">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="font-display text-lg font-semibold">

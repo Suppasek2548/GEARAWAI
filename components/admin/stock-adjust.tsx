@@ -93,7 +93,7 @@ export function StockAdjustButton({
               step="1"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="h-11 rounded-btn border border-line bg-canvas px-3 text-ink"
+              className="h-11 rounded-btn border border-input-border bg-input px-3 text-input-text"
             />
             <label htmlFor="stock-note" className="text-ink-soft">
               หมายเหตุ {type === "adjustment" && <span className="text-danger">*</span>}
@@ -103,7 +103,7 @@ export function StockAdjustButton({
               value={note}
               onChange={(e) => setNote(e.target.value)}
               maxLength={300}
-              className="h-11 rounded-btn border border-line bg-canvas px-3 text-ink"
+              className="h-11 rounded-btn border border-input-border bg-input px-3 text-input-text"
             />
             <p className={after < 0 ? "text-danger" : "text-ink-soft"}>
               คงเหลือหลังปรับ = <strong>{after}</strong>

@@ -43,7 +43,7 @@ async function Reminder() {
               <span className="font-semibold text-highlight">{formatTHB(Number(o.total_amount))}</span>
               <Link
                 href={`/checkout/payment/${o.order_number}`}
-                className="rounded-btn bg-brand-lime px-3 py-1 text-sm font-semibold text-on-highlight hover:brightness-95"
+                className="rounded-btn bg-highlight-bg px-3 py-1 text-sm font-semibold text-on-highlight hover:brightness-95"
               >
                 ชำระเงิน
               </Link>

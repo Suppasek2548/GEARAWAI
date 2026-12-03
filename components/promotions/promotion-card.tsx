@@ -50,7 +50,7 @@ export function PromotionCard({
       )}
       <div className="relative flex items-start justify-between gap-3">
         <Megaphone className="size-8 text-highlight" aria-hidden />
-        <span className="rounded-full bg-brand-lime px-3 py-1 text-sm font-bold text-on-highlight">
+        <span className="rounded-full bg-highlight-bg px-3 py-1 text-sm font-bold text-on-highlight">
           {discountLabel(promotion)}
         </span>
       </div>

@@ -118,7 +118,7 @@ export function AdminNav({ counts }: { counts: AdminCounts }) {
                 <span className="md:sr-only lg:not-sr-only lg:flex-1">{label}</span>
                 {n > 0 && (
                   <span
-                    className="rounded-full bg-brand-lime px-1.5 text-[11px] font-bold text-on-highlight md:absolute md:top-0.5 md:right-0.5 lg:static"
+                    className="rounded-full bg-highlight-bg px-1.5 text-[11px] font-bold text-on-highlight md:absolute md:top-0.5 md:right-0.5 lg:static"
                     aria-label={`${n} รายการรอดำเนินการ`}
                   >
                     {n}

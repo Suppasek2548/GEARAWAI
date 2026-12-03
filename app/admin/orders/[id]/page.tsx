@@ -59,7 +59,7 @@ async function OrderDetail({ params }: { params: PageProps<"/admin/orders/[id]">
       />
 
       <div className="grid items-start gap-4 xl:grid-cols-[1fr_380px]">
-        <section className="rounded-card border border-line bg-surface p-4">
+        <section className="rounded-card border border-card-border bg-card p-4">
           <h2 className="mb-2 font-display text-lg font-semibold">รายการสินค้า (Snapshot)</h2>
           <ul className="divide-y divide-line">
             {order.order_items.map((i) => (
@@ -102,13 +102,13 @@ async function OrderDetail({ params }: { params: PageProps<"/admin/orders/[id]">
         </section>
 
         <div className="flex flex-col gap-4">
-          <section className="rounded-card border border-line bg-surface p-4 text-sm">
+          <section className="rounded-card border border-card-border bg-card p-4 text-sm">
             <h2 className="mb-2 font-display text-lg font-semibold">ลูกค้า</h2>
             <p className="font-semibold">{order.profiles?.full_name}</p>
             <p className="text-ink-soft">{order.profiles?.email}</p>
             {order.profiles?.phone && <p className="text-ink-soft">{order.profiles.phone}</p>}
           </section>
-          <section className="rounded-card border border-line bg-surface p-4 text-sm">
+          <section className="rounded-card border border-card-border bg-card p-4 text-sm">
             <h2 className="mb-2 font-display text-lg font-semibold">จัดส่ง</h2>
             <p className="font-semibold">{order.recipient_name}</p>
             <p className="text-ink-soft">{order.recipient_phone}</p>
@@ -119,7 +119,7 @@ async function OrderDetail({ params }: { params: PageProps<"/admin/orders/[id]">
               <p className="mt-2 text-danger">เหตุผลที่ยกเลิก: {order.cancelled_reason}</p>
             )}
           </section>
-          <section className="rounded-card border border-line bg-surface p-4 text-sm">
+          <section className="rounded-card border border-card-border bg-card p-4 text-sm">
             <h2 className="mb-2 font-display text-lg font-semibold">การชำระเงิน (Demo)</h2>
             {payments.length ? (
               <ul className="flex flex-col gap-3">

@@ -11,7 +11,7 @@ type Size = "sm" | "md" | "lg" | "icon";
 const variants: Record<Variant, string> = {
   primary:
     "bg-action text-on-action font-semibold hover:bg-action-hover hover:brightness-95 hover:shadow-[var(--shadow-action-hover)]",
-  secondary: "bg-brand-secondary text-on-primary font-semibold hover:bg-brand-secondary/85",
+  secondary: "bg-btn-secondary text-on-primary font-semibold hover:bg-btn-secondary/85",
   outline: "border border-brand-accent text-ink hover:bg-brand-accent/10 hover:shadow-glow",
   ghost: "text-ink-soft hover:bg-elevated hover:text-ink",
   danger: "bg-danger text-canvas font-semibold hover:brightness-95",

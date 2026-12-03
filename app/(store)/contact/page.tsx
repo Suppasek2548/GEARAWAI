@@ -29,7 +29,7 @@ export default function ContactPage() {
           </Suspense>
           <section
             aria-labelledby="form-heading"
-            className="rounded-card border border-line bg-surface p-6 md:p-8"
+            className="rounded-card border border-card-border bg-card p-6 md:p-8"
           >
             <h2 id="form-heading" className="mb-4 font-display text-2xl font-bold">
               ส่งข้อความถึงเรา
@@ -53,7 +53,7 @@ async function ContactInfo() {
   return (
     <section
       aria-labelledby="info-heading"
-      className="flex flex-col gap-5 rounded-card border border-line bg-surface p-6 md:p-8"
+      className="flex flex-col gap-5 rounded-card border border-card-border bg-card p-6 md:p-8"
     >
       <Logo />
       <h2 id="info-heading" className="sr-only">

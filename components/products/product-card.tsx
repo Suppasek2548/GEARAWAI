@@ -13,7 +13,7 @@ import { AddToCartButton, WishlistButton } from "./product-actions";
 export function ProductCard({ product, priority = false }: { product: CatalogProduct; priority?: boolean }) {
   const href = `/shop/${product.slug}`;
   return (
-    <article className="group relative flex min-w-0 flex-col rounded-card border border-brand-secondary/50 bg-surface p-3 transition-all duration-200 hover:-translate-y-1 hover:border-brand-accent hover:shadow-glow sm:p-4">
+    <article className="group relative flex min-w-0 flex-col rounded-card border border-brand-secondary/50 bg-card p-3 transition-all duration-200 hover:-translate-y-1 hover:border-brand-accent hover:shadow-glow sm:p-4">
       <div className="absolute top-3 left-3 z-10 flex flex-col items-start gap-1">
         <SaleBadge price={product.price} effectivePrice={product.effectivePrice} />
         {!product.inStock && <Badge tone="danger">Out of Stock</Badge>}

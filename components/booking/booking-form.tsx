@@ -114,7 +114,7 @@ export function BookingForm({ services, today, maxDate, timeSlots, closedWeekday
     });
 
   return (
-    <div className="flex flex-col gap-8 rounded-card border border-line bg-surface p-5 md:p-8">
+    <div className="flex flex-col gap-8 rounded-card border border-card-border bg-card p-5 md:p-8">
       {/* ① Service */}
       <fieldset className="flex flex-col gap-3">
         <legend className="mb-3 font-display text-lg font-semibold">① เลือกบริการ</legend>
@@ -195,7 +195,7 @@ export function BookingForm({ services, today, maxDate, timeSlots, closedWeekday
                   className={cn(
                     "h-11 w-40 cursor-pointer rounded-btn border text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40",
                     slot === s
-                      ? "border-brand-lime bg-brand-lime text-on-highlight"
+                      ? "border-highlight-bg bg-highlight-bg text-on-highlight"
                       : "border-line hover:border-brand-accent",
                   )}
                 >

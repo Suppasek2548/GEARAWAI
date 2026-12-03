@@ -25,7 +25,7 @@ export function RewardCard({ reward, balance }: { reward: Reward; balance: numbe
   const short = balance < reward.points_required;
 
   return (
-    <article className="flex min-w-0 flex-col gap-3 rounded-card border border-line bg-surface p-4">
+    <article className="flex min-w-0 flex-col gap-3 rounded-card border border-card-border bg-card p-4">
       <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-card bg-brand-gradient scheme-dark">
         {reward.image_url ? (
           <Image src={reward.image_url} alt={reward.name} fill sizes="240px" className="object-cover" />

@@ -56,7 +56,7 @@ async function PaymentContent({
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[1fr_360px]">
-      <section className="rounded-card border border-line bg-surface p-6">
+      <section className="rounded-card border border-card-border bg-card p-6">
         {status === "pending_payment" ? (
           <>
             {lastRejected?.reject_reason && (
@@ -88,7 +88,7 @@ async function PaymentContent({
         )}
       </section>
 
-      <aside className="flex flex-col gap-3 rounded-card border border-line bg-surface p-6 text-sm">
+      <aside className="flex flex-col gap-3 rounded-card border border-card-border bg-card p-6 text-sm">
         <h2 className="font-display text-lg font-semibold">คำสั่งซื้อ {order.order_number}</h2>
         <p className="text-ink-muted">{formatThaiDateTime(order.created_at)}</p>
         <ul className="flex flex-col gap-1 border-t border-line pt-3">

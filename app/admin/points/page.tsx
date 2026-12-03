@@ -44,7 +44,7 @@ async function Content({ searchParams }: { searchParams: PageProps<"/admin/point
 
   return (
     <>
-      <section className="rounded-card border border-line bg-surface p-4 text-sm">
+      <section className="rounded-card border border-card-border bg-card p-4 text-sm">
         <p>
           สูตร: <strong>คะแนน = (ยอดสินค้า − ส่วนลดคูปอง) ÷ {rate}</strong> (ไม่รวมค่าส่ง, ปัดลง, ได้เมื่อคำสั่งซื้อ “สำเร็จ”)
           — D-04

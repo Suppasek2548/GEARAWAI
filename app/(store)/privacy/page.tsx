@@ -25,7 +25,7 @@ export default function PrivacyPage() {
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]} />
       </PageHeader>
       <div className="container-page flex flex-col gap-8 py-10">
-        <article className="mx-auto flex w-full max-w-3xl flex-col gap-8 rounded-card border border-line bg-surface p-6 md:p-10">
+        <article className="mx-auto flex w-full max-w-3xl flex-col gap-8 rounded-card border border-card-border bg-card p-6 md:p-10">
           <header className="flex flex-col gap-2">
             <h1 className="font-display text-3xl font-bold">นโยบายความเป็นส่วนตัว</h1>
             <p className="text-sm text-ink-muted">ปรับปรุงล่าสุด: {UPDATED}</p>

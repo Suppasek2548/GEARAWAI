@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils/cn";
 
 export const controlClasses = cn(
-  "w-full rounded-btn border border-line bg-canvas px-4 text-ink placeholder:text-ink-muted",
+  "w-full rounded-btn border border-input-border bg-input px-4 text-input-text placeholder:text-ink-muted",
   "transition-colors focus-visible:border-focus focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-focus",
   "disabled:cursor-not-allowed disabled:opacity-60",
   "aria-invalid:border-danger",

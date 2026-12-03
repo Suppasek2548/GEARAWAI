@@ -83,14 +83,14 @@ function KeyValueEditor({
             value={r.k}
             onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, k: e.target.value } : x)))}
             placeholder="Key"
-            className="h-10 w-2/5 min-w-0 rounded-btn border border-line bg-canvas px-3 text-sm text-ink"
+            className="h-10 w-2/5 min-w-0 rounded-btn border border-input-border bg-input px-3 text-sm text-input-text"
           />
           <input
             aria-label={`ค่าแถว ${i + 1}`}
             value={r.v}
             onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, v: e.target.value } : x)))}
             placeholder="Value"
-            className="h-10 min-w-0 flex-1 rounded-btn border border-line bg-canvas px-3 text-sm text-ink"
+            className="h-10 min-w-0 flex-1 rounded-btn border border-input-border bg-input px-3 text-sm text-input-text"
           />
           <Button
             variant="ghost"
@@ -178,7 +178,7 @@ export function EntityForm({
         }
         if (fields.some((f) => f.type === "slug" && f.name === t.name)) setSlugTouched(true);
       }}
-      className="flex flex-col gap-5 rounded-card border border-line bg-surface p-5 md:p-6"
+      className="flex flex-col gap-5 rounded-card border border-card-border bg-card p-5 md:p-6"
     >
       {state.status === "error" && state.message && (
         <p role="alert" className="rounded-btn border border-danger/40 bg-danger/10 p-3 text-sm text-danger">

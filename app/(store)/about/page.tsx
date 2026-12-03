@@ -87,7 +87,10 @@ async function HistoryAndHighlights() {
             {about_content.highlights.map((h, i) => {
               const Icon = ICONS[i % ICONS.length];
               return (
-                <li key={h} className="flex flex-col gap-3 rounded-card border border-line bg-surface p-5">
+                <li
+                  key={h}
+                  className="flex flex-col gap-3 rounded-card border border-card-border bg-card p-5"
+                >
                   <Icon className="size-8 text-highlight" aria-hidden />
                   <p className="text-ink-soft">{h}</p>
                 </li>
@@ -104,14 +107,14 @@ async function Team() {
   const team = await getTeamMembers();
   if (!team.length) return null;
   return (
-    <section className="border-y border-line bg-surface/60">
+    <section className="border-y border-line bg-canvas-alt/60">
       <div className="container-page flex flex-col gap-6 py-12 md:py-16">
         <h2 className="font-display text-2xl font-bold md:text-3xl">Team Members</h2>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {team.map((m) => (
             <li
               key={m.id}
-              className="flex flex-col items-center gap-3 rounded-card border border-line bg-surface p-6 text-center"
+              className="flex flex-col items-center gap-3 rounded-card border border-card-border bg-card p-6 text-center"
             >
               <div className="relative flex size-28 items-center justify-center overflow-hidden rounded-full bg-brand-gradient scheme-dark">
                 {m.imageUrl ? (

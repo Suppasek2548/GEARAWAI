@@ -121,7 +121,7 @@ export function ImagePicker({
           setOpen(false);
         }}
         onClick={(e) => e.target === dlg.current && setOpen(false)}
-        className="m-auto w-[calc(100%-2rem)] max-w-3xl rounded-card border border-line bg-surface p-0 text-ink backdrop:bg-canvas/80"
+        className="m-auto w-[calc(100%-2rem)] max-w-3xl rounded-card border border-line bg-modal p-0 text-ink backdrop:bg-canvas/80"
       >
         <div className="flex items-center justify-between border-b border-line p-4">
           <h2 className="font-display text-lg font-semibold">เลือกภาพ ({category})</h2>
@@ -149,8 +149,8 @@ export function ImagePicker({
                     type="button"
                     onClick={() => choose(m.url, m.id)}
                     className={cn(
-                      "flex w-full cursor-pointer flex-col gap-1 rounded-btn border p-2 text-left text-xs hover:border-brand-lime",
-                      m.url === url ? "border-brand-lime" : "border-line",
+                      "flex w-full cursor-pointer flex-col gap-1 rounded-btn border p-2 text-left text-xs hover:border-highlight-bg",
+                      m.url === url ? "border-highlight-bg" : "border-line",
                     )}
                   >
                     <span className="relative block aspect-square w-full overflow-hidden rounded bg-canvas">

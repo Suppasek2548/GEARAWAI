@@ -38,7 +38,7 @@ export function ProductImagesEditor({
     <section
       id="images"
       aria-labelledby="img-heading"
-      className="flex scroll-mt-24 flex-col gap-4 rounded-card border border-line bg-surface p-5 md:p-6"
+      className="flex scroll-mt-24 flex-col gap-4 rounded-card border border-card-border bg-card p-5 md:p-6"
     >
       <h2 id="img-heading" className="font-display text-lg font-semibold">
         รูปภาพสินค้า ({images.length})

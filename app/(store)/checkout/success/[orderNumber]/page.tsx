@@ -36,7 +36,7 @@ async function SuccessContent({
   const [order, { payment_mode }] = await Promise.all([getMyOrderByNumber(orderNumber), getPublicSettings()]);
   if (!order) notFound();
   return (
-    <section className="mx-auto flex max-w-xl flex-col items-center gap-4 rounded-card border border-line bg-surface p-8 text-center">
+    <section className="mx-auto flex max-w-xl flex-col items-center gap-4 rounded-card border border-card-border bg-card p-8 text-center">
       <Clock className="size-16 text-link" aria-hidden strokeWidth={1.5} />
       <h1 className="font-display text-2xl font-bold">ส่งข้อมูลการแจ้งชำระเรียบร้อย รอผู้ดูแลตรวจสอบ</h1>
       <p className="text-ink-soft">

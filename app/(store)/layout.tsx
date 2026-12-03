@@ -8,7 +8,7 @@ export default function StoreLayout({ children }: LayoutProps<"/">) {
     <WishlistProvider>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-btn focus:bg-brand-lime focus:px-4 focus:py-2 focus:text-on-highlight"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-btn focus:bg-highlight-bg focus:px-4 focus:py-2 focus:text-on-highlight"
       >
         ข้ามไปยังเนื้อหาหลัก
       </a>

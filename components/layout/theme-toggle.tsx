@@ -148,7 +148,7 @@ export function ThemeToggle({
         <div
           role="menu"
           aria-label="เลือกธีม"
-          className="absolute top-full right-0 z-50 mt-2 w-40 rounded-card border border-line bg-surface p-1.5 shadow-xl"
+          className="absolute top-full right-0 z-50 mt-2 w-40 rounded-card border border-line bg-dropdown p-1.5 shadow-xl"
         >
           {OPTIONS.map(({ pref: p, label, icon: Icon }) => (
             <button

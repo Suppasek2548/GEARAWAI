@@ -34,7 +34,7 @@ function useChartColors() {
       const css = getComputedStyle(root);
       const v = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
       setC({
-        surface: v("--color-surface", DARK.surface),
+        surface: v("--color-card", DARK.surface), // charts sit on cards
         grid: v("--color-line", DARK.grid),
         muted: v("--color-ink-muted", DARK.muted),
       });

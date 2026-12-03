@@ -8,7 +8,7 @@ import { ButtonLink } from "@/components/ui/button";
  */
 export function OtherOwnerNotice({ orderId, orderNumber }: { orderId: string; orderNumber: string }) {
   return (
-    <section className="mx-auto flex max-w-xl flex-col items-center gap-4 rounded-card border border-line bg-surface p-8 text-center">
+    <section className="mx-auto flex max-w-xl flex-col items-center gap-4 rounded-card border border-card-border bg-card p-8 text-center">
       <UserRoundX className="size-12 text-link" aria-hidden strokeWidth={1.5} />
       <h2 className="font-display text-xl font-bold">คำสั่งซื้อนี้เป็นของบัญชีอื่น</h2>
       <p className="text-ink-soft">

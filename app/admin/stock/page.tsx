@@ -136,7 +136,7 @@ async function StockContent({ searchParams }: { searchParams: PageProps<"/admin/
         {selectedProduct && history.data && (
           <section
             aria-labelledby="hist"
-            className="flex flex-col gap-2 rounded-card border border-line bg-surface p-4 text-sm"
+            className="flex flex-col gap-2 rounded-card border border-card-border bg-card p-4 text-sm"
           >
             <h2 id="hist" className="font-display text-lg font-semibold">
               ประวัติสต็อก: {selectedProduct.name}

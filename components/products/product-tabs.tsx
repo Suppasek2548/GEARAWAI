@@ -19,7 +19,7 @@ export function ProductTabs({
   const specs = Object.entries(specifications);
 
   return (
-    <section className="rounded-card border border-line bg-surface">
+    <section className="rounded-card border border-card-border bg-card">
       <div
         role="tablist"
         aria-label="รายละเอียดสินค้า"

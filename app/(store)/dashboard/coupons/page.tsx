@@ -50,7 +50,7 @@ async function CouponsContent() {
               return (
                 <li
                   key={c.id}
-                  className="flex flex-wrap items-center gap-3 rounded-card border border-line bg-surface p-4"
+                  className="flex flex-wrap items-center gap-3 rounded-card border border-card-border bg-card p-4"
                 >
                   <Ticket className="size-6 text-highlight" aria-hidden />
                   <div className="min-w-0 flex-1">

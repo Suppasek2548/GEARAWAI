@@ -213,7 +213,7 @@ export function PaymentForm({
           value={note}
           onChange={(e) => setNote(e.target.value)}
           maxLength={300}
-          className="h-12 rounded-btn border border-line bg-canvas px-4 text-ink"
+          className="h-12 rounded-btn border border-input-border bg-input px-4 text-input-text"
         />
       </div>
 

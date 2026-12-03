@@ -42,7 +42,7 @@ export function ReportView({
           <StatCard label="ค่าเฉลี่ยต่อ Order" value={formatTHB(data.sales.average)} />
         </div>
         {!print && (
-          <section className="rounded-card border border-line bg-surface p-4">
+          <section className="rounded-card border border-card-border bg-card p-4">
             <h2 className="mb-3 font-display text-lg font-semibold">
               ยอดขาย{range.group === "month" ? "รายเดือน" : "รายวัน"}
             </h2>
@@ -76,7 +76,7 @@ export function ReportView({
           <StatCard label="อัตรายกเลิก" value={pct(data.orders.cancelRate)} />
         </div>
         {!print && (
-          <section className="rounded-card border border-line bg-surface p-4">
+          <section className="rounded-card border border-card-border bg-card p-4">
             <h2 className="mb-3 font-display text-lg font-semibold">จำนวน Order ตามสถานะ</h2>
             <StatusBars rows={rows} />
           </section>
@@ -164,7 +164,7 @@ export function ReportView({
   return (
     <div className={print ? "flex flex-col gap-4" : "grid gap-4 lg:grid-cols-[320px_minmax(0,1fr)]"}>
       {!print && (
-        <section className="rounded-card border border-line bg-surface p-4">
+        <section className="rounded-card border border-card-border bg-card p-4">
           <h2 className="mb-3 font-display text-lg font-semibold">สัดส่วนยอดขาย</h2>
           <CategoryDonut rows={data.categories.rows} size={260} />
         </section>

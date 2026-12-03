@@ -118,7 +118,7 @@ export function CheckoutForm({ lines, subtotal, shipping, profile, savedAddresse
     >
       <section
         aria-labelledby="ship-heading"
-        className="flex flex-col gap-4 rounded-card border border-line bg-surface p-6"
+        className="flex flex-col gap-4 rounded-card border border-card-border bg-card p-6"
       >
         <h2 id="ship-heading" className="font-display text-xl font-semibold">
           ข้อมูลจัดส่ง
@@ -282,7 +282,7 @@ export function CheckoutForm({ lines, subtotal, shipping, profile, savedAddresse
 
       <aside
         aria-labelledby="sum-heading"
-        className="flex flex-col gap-4 rounded-card border border-line bg-surface p-6 lg:sticky lg:top-28"
+        className="flex flex-col gap-4 rounded-card border border-card-border bg-card p-6 lg:sticky lg:top-28"
       >
         <h2 id="sum-heading" className="font-display text-xl font-semibold">
           Order Summary
@@ -326,7 +326,7 @@ export function CheckoutForm({ lines, subtotal, shipping, profile, savedAddresse
               maxLength={40}
               autoComplete="off"
               aria-invalid={Boolean(couponMsg || fe.couponCode) || undefined}
-              className="h-10 min-w-0 flex-1 rounded-btn border border-line bg-canvas px-3 text-sm text-ink uppercase placeholder:text-ink-muted placeholder:normal-case aria-invalid:border-danger"
+              className="h-10 min-w-0 flex-1 rounded-btn border border-input-border bg-input px-3 text-sm text-input-text uppercase placeholder:text-ink-muted placeholder:normal-case aria-invalid:border-danger"
             />
             {coupon ? (
               <Button

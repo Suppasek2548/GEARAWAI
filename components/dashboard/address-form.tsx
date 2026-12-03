@@ -35,7 +35,7 @@ export function AddressForm({
       ref={formRef}
       action={formAction}
       noValidate
-      className="flex flex-col gap-4 rounded-card border border-line bg-surface p-5 md:p-6"
+      className="flex flex-col gap-4 rounded-card border border-card-border bg-card p-5 md:p-6"
     >
       {state.error && (
         <div

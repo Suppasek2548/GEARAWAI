@@ -126,7 +126,7 @@ async function Detail({ params }: { params: PageProps<"/admin/customers/[id]">["
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <section className="rounded-card border border-line bg-surface p-4 text-sm">
+        <section className="rounded-card border border-card-border bg-card p-4 text-sm">
           <h2 className="mb-2 font-display text-lg font-semibold">ข้อมูลส่วนตัว</h2>
           <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
             <dt className="text-ink-soft">เบอร์</dt>
@@ -154,7 +154,7 @@ async function Detail({ params }: { params: PageProps<"/admin/customers/[id]">["
           </div>
         </section>
 
-        <section className="rounded-card border border-line bg-surface p-4 text-sm">
+        <section className="rounded-card border border-card-border bg-card p-4 text-sm">
           <h2 className="mb-2 font-display text-lg font-semibold">
             คะแนน: {m.points_balance.toLocaleString("th-TH")}
           </h2>
@@ -176,7 +176,7 @@ async function Detail({ params }: { params: PageProps<"/admin/customers/[id]">["
           </ul>
         </section>
 
-        <section className="rounded-card border border-line bg-surface p-4 text-sm">
+        <section className="rounded-card border border-card-border bg-card p-4 text-sm">
           <h2 className="mb-2 font-display text-lg font-semibold">แลกรางวัล / คูปอง / การจอง</h2>
           <ul className="flex flex-col gap-1 text-xs">
             {(redemptions ?? []).map((r) => (
@@ -207,17 +207,17 @@ async function Detail({ params }: { params: PageProps<"/admin/customers/[id]">["
         </h2>
         <p className="text-xs text-ink-muted">ดูได้อย่างเดียว — ลูกค้าเป็นผู้เพิ่ม แก้ไข หรือลบเองที่หน้าที่อยู่สำหรับจัดส่ง</p>
         {addressesRes.error ? (
-          <p className="rounded-card border border-line bg-surface p-3 text-sm text-ink-soft">
+          <p className="rounded-card border border-card-border bg-card p-3 text-sm text-ink-soft">
             ยังโหลดที่อยู่ไม่ได้ (ระบบที่อยู่อาจยังไม่ได้เปิดใช้งานในฐานข้อมูล)
           </p>
         ) : addresses.length === 0 ? (
-          <p className="rounded-card border border-line bg-surface p-3 text-sm text-ink-soft">
+          <p className="rounded-card border border-card-border bg-card p-3 text-sm text-ink-soft">
             ลูกค้ายังไม่ได้บันทึกที่อยู่
           </p>
         ) : (
           <ul className="grid gap-2 md:grid-cols-2">
             {addresses.map((a) => (
-              <li key={a.id} className="rounded-card border border-line bg-surface p-3 text-sm">
+              <li key={a.id} className="rounded-card border border-card-border bg-card p-3 text-sm">
                 <p className="font-semibold text-ink">{a.full_name}</p>
                 <p className="text-ink-soft">{a.phone}</p>
                 <p className="whitespace-pre-line text-ink-soft">{formatAddressLines(a).join("\n")}</p>
@@ -234,7 +234,7 @@ async function Detail({ params }: { params: PageProps<"/admin/customers/[id]">["
             <li key={o.id}>
               <Link
                 href={`/admin/orders/${o.id}`}
-                className="flex flex-wrap items-center gap-3 rounded-card border border-line bg-surface p-3 text-sm hover:border-brand-accent"
+                className="flex flex-wrap items-center gap-3 rounded-card border border-card-border bg-card p-3 text-sm hover:border-brand-accent"
               >
                 <span className="font-mono font-semibold">{o.order_number}</span>
                 <span className="text-ink-muted">{formatThaiDate(o.created_at)}</span>

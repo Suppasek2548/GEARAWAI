@@ -50,7 +50,7 @@ export function ConfirmDialog({
         if (e.target === ref.current && !loading) onCancel(); // click on backdrop
       }}
       aria-labelledby="confirm-dialog-title"
-      className="m-auto w-[calc(100%-2rem)] max-w-[420px] rounded-card border border-line bg-surface p-0 text-ink backdrop:bg-canvas/80 backdrop:backdrop-blur-sm"
+      className="m-auto w-[calc(100%-2rem)] max-w-[420px] rounded-card border border-line bg-modal p-0 text-ink backdrop:bg-canvas/80 backdrop:backdrop-blur-sm"
     >
       <div className="flex flex-col gap-4 p-6">
         <h2 id="confirm-dialog-title" className="font-display text-xl font-semibold">

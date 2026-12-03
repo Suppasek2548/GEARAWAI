@@ -75,7 +75,7 @@ async function PointsContent({
         </section>
         <section
           aria-labelledby="rule-heading"
-          className="rounded-card border border-line bg-surface p-6 text-sm"
+          className="rounded-card border border-card-border bg-card p-6 text-sm"
         >
           <h2 id="rule-heading" className="mb-2 font-display text-lg font-semibold">
             เงื่อนไขการสะสมคะแนน
@@ -102,7 +102,7 @@ async function PointsContent({
               className={cn(
                 "rounded-full border px-3 py-1.5 text-sm",
                 t === type
-                  ? "border-brand-lime bg-brand-lime text-on-highlight"
+                  ? "border-highlight-bg bg-highlight-bg text-on-highlight"
                   : "border-line hover:border-brand-accent",
               )}
             >

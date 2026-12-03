@@ -41,7 +41,7 @@ export function BirthDateForm({
     <section
       id="birth-date"
       aria-labelledby="bd-heading"
-      className="flex scroll-mt-28 flex-col gap-4 rounded-card border border-line bg-surface p-6"
+      className="flex scroll-mt-28 flex-col gap-4 rounded-card border border-card-border bg-card p-6"
     >
       <h2 id="bd-heading" className="flex items-center gap-2 font-display text-xl font-semibold">
         <Cake className="size-5 text-highlight" aria-hidden /> วันเกิด

@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "ตั้งรหัสผ่าน
  */
 export default function ResetPasswordPage({ searchParams }: PageProps<"/reset-password">) {
   return (
-    <div className="w-full max-w-[420px] rounded-card border border-line bg-surface p-6 shadow-2xl sm:p-8">
+    <div className="w-full max-w-[420px] rounded-card border border-card-border bg-card p-6 shadow-2xl sm:p-8">
       <Suspense fallback={<Skeleton className="h-64" />}>
         <Content searchParams={searchParams} />
       </Suspense>

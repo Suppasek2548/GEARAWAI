@@ -37,7 +37,7 @@ const SORTS: Record<SortKey, { label: string; cmp: (a: P, b: P) => number }> = {
   newest: { label: "เพิ่มล่าสุด", cmp: (a, b) => b.createdAt.localeCompare(a.createdAt) },
 };
 
-const selectCls = "h-10 w-full rounded-btn border border-line bg-canvas px-3 text-sm text-ink";
+const selectCls = "h-10 w-full rounded-btn border border-input-border bg-input px-3 text-sm text-input-text";
 
 /**
  * S19-F07 — choose participating products: search, filter (category / brand / sale status / membership),
@@ -142,7 +142,7 @@ export function PromotionProducts({
     <section
       id="products"
       aria-labelledby="pp-heading"
-      className="flex scroll-mt-24 flex-col gap-4 rounded-card border border-line bg-surface p-4 md:p-5"
+      className="flex scroll-mt-24 flex-col gap-4 rounded-card border border-card-border bg-card p-4 md:p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="pp-heading" className="font-display text-lg font-semibold">
@@ -150,7 +150,7 @@ export function PromotionProducts({
         </h2>
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <span
-            className="rounded-full bg-brand-lime/15 px-3 py-1 font-semibold text-highlight"
+            className="rounded-full bg-highlight-bg/15 px-3 py-1 font-semibold text-highlight"
             aria-live="polite"
           >
             เลือกแล้ว {chosen.size} รายการ
@@ -177,7 +177,7 @@ export function PromotionProducts({
               setLimit(PAGE);
             }}
             placeholder="ค้นหาชื่อสินค้า / SKU / แบรนด์"
-            className="h-10 w-full rounded-btn border border-line bg-canvas pr-3 pl-9 text-sm text-ink"
+            className="h-10 w-full rounded-btn border border-input-border bg-input pr-3 pl-9 text-sm text-input-text"
           />
         </label>
         <select

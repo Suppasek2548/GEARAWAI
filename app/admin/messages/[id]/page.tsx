@@ -46,7 +46,7 @@ async function Detail({ params }: { params: PageProps<"/admin/messages/[id]">["p
   const mailto = `mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent(`Re: ${m.subject}`)}`;
 
   return (
-    <article className="flex flex-col gap-4 rounded-card border border-line bg-surface p-5 md:p-6">
+    <article className="flex flex-col gap-4 rounded-card border border-card-border bg-card p-5 md:p-6">
       <MarkRead id={m.id} isNew={m.status === "new"} />
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>

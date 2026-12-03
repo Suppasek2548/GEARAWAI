@@ -91,7 +91,7 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/dashboard"
 
         <section
           aria-labelledby="points-heading"
-          className="flex flex-col justify-between gap-3 rounded-card border border-line bg-surface p-6"
+          className="flex flex-col justify-between gap-3 rounded-card border border-card-border bg-card p-6"
         >
           <div className="flex items-center justify-between">
             <h2 id="points-heading" className="font-display text-xl font-semibold">
@@ -112,7 +112,7 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/dashboard"
             aria-valuenow={progress}
             aria-label="ความคืบหน้าไปยังของรางวัลถัดไป"
           >
-            <div className="h-full rounded-full bg-brand-lime" style={{ width: `${progress}%` }} />
+            <div className="h-full rounded-full bg-highlight-bg" style={{ width: `${progress}%` }} />
           </div>
           <p className="text-sm text-ink-soft">
             {next
@@ -134,7 +134,7 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/dashboard"
           </Link>
         </div>
         {recent.length === 0 ? (
-          <p className="rounded-card border border-line bg-surface p-6 text-ink-soft">
+          <p className="rounded-card border border-card-border bg-card p-6 text-ink-soft">
             ยังไม่มีคำสั่งซื้อ —{" "}
             <Link href="/shop" className="text-link hover:underline">
               เลือกซื้อสินค้า
@@ -146,7 +146,7 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/dashboard"
               <li key={o.id}>
                 <Link
                   href={`/dashboard/orders/${o.order_number}`}
-                  className="flex items-center gap-3 rounded-card border border-line bg-surface p-3 hover:border-brand-accent"
+                  className="flex items-center gap-3 rounded-card border border-card-border bg-card p-3 hover:border-brand-accent"
                 >
                   <ProductImage
                     src={o.order_items[0]?.product_image_url ?? null}

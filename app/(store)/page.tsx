@@ -127,7 +127,7 @@ function Hero({ info = DEFAULT_INFO, banner }: { info?: StoreInfo; banner?: Hero
 
 function StoreInfoStrip() {
   return (
-    <section aria-label="จุดเด่นของร้าน" className="border-b border-line bg-surface">
+    <section aria-label="จุดเด่นของร้าน" className="border-b border-line bg-canvas-alt">
       <ul className="container-page grid grid-cols-1 gap-4 py-6 sm:grid-cols-2 lg:grid-cols-4">
         {[
           { icon: ShieldCheck, text: "ข้อมูลสินค้าครบถ้วน" },
@@ -206,7 +206,7 @@ async function HomePromotions() {
   const promotions = await getActivePromotions({ homepageOnly: true });
   if (!promotions.length) return null; // nothing active → hide the section (S01-F06)
   return (
-    <section className="bg-surface/60">
+    <section className="bg-canvas-alt/60">
       <div className="container-page flex flex-col gap-6 py-12 md:py-16 desk:py-24">
         <div className="flex items-end justify-between gap-4">
           <h2 className="font-display text-2xl font-bold md:text-3xl">Promotions</h2>
@@ -244,7 +244,7 @@ async function WhyChoose() {
           return (
             <li
               key={h}
-              className="flex flex-col items-center gap-3 rounded-card border border-line bg-surface p-6 text-center"
+              className="flex flex-col items-center gap-3 rounded-card border border-card-border bg-card p-6 text-center"
             >
               <span className="flex size-14 items-center justify-center rounded-full bg-brand-primary scheme-dark">
                 <Icon className="size-7 text-highlight" aria-hidden />

@@ -42,7 +42,7 @@ export function Pagination({
             className={cn(
               item,
               p === page
-                ? "border-brand-lime bg-brand-lime font-semibold text-on-highlight"
+                ? "border-highlight-bg bg-highlight-bg font-semibold text-on-highlight"
                 : "border-line hover:border-brand-accent",
             )}
           >

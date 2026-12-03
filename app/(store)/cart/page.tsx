@@ -61,7 +61,7 @@ async function CartContent() {
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_360px]">
         <section
           aria-label="รายการสินค้าในตะกร้า"
-          className="min-w-0 rounded-card border border-line bg-surface px-4 md:px-6"
+          className="min-w-0 rounded-card border border-card-border bg-card px-4 md:px-6"
         >
           <ul>
             {lines.map((l) => (
@@ -77,7 +77,7 @@ async function CartContent() {
 
         <aside
           aria-label="สรุปยอด"
-          className="flex flex-col gap-3 rounded-card border border-line bg-surface p-6 lg:sticky lg:top-28"
+          className="flex flex-col gap-3 rounded-card border border-card-border bg-card p-6 lg:sticky lg:top-28"
         >
           <h2 className="font-display text-xl font-semibold">Order Summary</h2>
           <dl className="flex flex-col gap-2 text-sm">

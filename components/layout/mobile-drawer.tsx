@@ -55,7 +55,7 @@ export function MobileDrawer({
         onClose();
       }}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="m-0 h-dvh max-h-dvh w-[85%] max-w-[360px] border-r border-line bg-surface p-0 text-ink backdrop:bg-canvas/80 backdrop:backdrop-blur-sm"
+      className="m-0 h-dvh max-h-dvh w-[85%] max-w-[360px] border-r border-line bg-modal p-0 text-ink backdrop:bg-canvas/80 backdrop:backdrop-blur-sm"
     >
       <div className="flex h-full flex-col overflow-y-auto">
         <div className="flex h-16 items-center justify-between border-b border-line px-4">
@@ -83,7 +83,7 @@ export function MobileDrawer({
             name="q"
             type="search"
             placeholder="ค้นหาสินค้า แบรนด์..."
-            className="h-12 w-full rounded-btn border border-line bg-canvas pr-3 pl-10 text-ink placeholder:text-ink-muted"
+            className="h-12 w-full rounded-btn border border-input-border bg-input pr-3 pl-10 text-input-text placeholder:text-ink-muted"
           />
         </form>
 

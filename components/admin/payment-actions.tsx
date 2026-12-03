@@ -70,7 +70,7 @@ export function PaymentActions({ paymentId, orderNumber }: { paymentId: string; 
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               maxLength={300}
-              className="h-11 rounded-btn border border-line bg-canvas px-3 text-ink"
+              className="h-11 rounded-btn border border-input-border bg-input px-3 text-input-text"
             />
             {error && (
               <p role="alert" className="text-sm text-danger">

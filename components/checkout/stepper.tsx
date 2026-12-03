@@ -21,7 +21,7 @@ export function CheckoutStepper({ current }: { current: 1 | 2 | 3 }) {
               className={cn(
                 "flex size-8 shrink-0 items-center justify-center rounded-full border font-semibold",
                 done && "border-success bg-success text-canvas",
-                active && "border-brand-lime bg-brand-lime text-on-highlight",
+                active && "border-highlight-bg bg-highlight-bg text-on-highlight",
                 !done && !active && "border-line text-ink-muted",
               )}
             >

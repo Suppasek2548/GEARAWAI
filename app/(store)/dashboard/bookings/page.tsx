@@ -51,7 +51,7 @@ async function BookingList() {
         return (
           <li
             key={b.id}
-            className="flex flex-col gap-2 rounded-card border border-line bg-surface p-4 sm:flex-row sm:items-center"
+            className="flex flex-col gap-2 rounded-card border border-card-border bg-card p-4 sm:flex-row sm:items-center"
           >
             <div className="min-w-0 flex-1">
               <p className="font-mono font-semibold">{b.booking_number}</p>

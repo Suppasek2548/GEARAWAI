@@ -27,7 +27,7 @@ export function AddressCard({ address }: { address: MemberAddress }) {
     });
 
   return (
-    <li className="flex flex-col gap-3 rounded-card border border-line bg-surface p-4 sm:flex-row sm:items-start sm:justify-between md:p-5">
+    <li className="flex flex-col gap-3 rounded-card border border-card-border bg-card p-4 sm:flex-row sm:items-start sm:justify-between md:p-5">
       <div className="flex min-w-0 flex-col gap-1.5">
         <p className="font-semibold text-ink">{address.full_name}</p>
         <p className="flex items-center gap-2 text-sm text-ink-soft">

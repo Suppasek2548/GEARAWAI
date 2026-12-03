@@ -96,7 +96,7 @@ export function ActionButton({
                     value={text}
                     onChange={(e) => setText(e.target.value)}
                     maxLength={300}
-                    className="h-11 rounded-btn border border-line bg-canvas px-3 text-ink"
+                    className="h-11 rounded-btn border border-input-border bg-input px-3 text-input-text"
                   />
                 </>
               )}

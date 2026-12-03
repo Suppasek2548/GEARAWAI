@@ -181,7 +181,7 @@ function IconLink({
     >
       {children}
       {showCount && (
-        <span className="absolute top-1 right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand-lime px-1 text-[11px] font-bold text-on-highlight">
+        <span className="absolute top-1 right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-highlight-bg px-1 text-[11px] font-bold text-on-highlight">
           {count > 99 ? "99+" : count}
         </span>
       )}
@@ -220,7 +220,7 @@ function CategoriesMenu({ active }: { active: boolean }) {
         <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} aria-hidden />
       </button>
       {open && (
-        <div className="absolute top-full left-0 z-50 mt-2 grid w-[480px] grid-cols-2 gap-1 rounded-card border border-line bg-surface p-3 shadow-xl">
+        <div className="absolute top-full left-0 z-50 mt-2 grid w-[480px] grid-cols-2 gap-1 rounded-card border border-line bg-dropdown p-3 shadow-xl">
           {CATEGORY_LINKS.map((c) => (
             <Link
               key={c.slug}
@@ -283,7 +283,7 @@ function AccountMenu({ user }: { user: HeaderUser | undefined }) {
         <ChevronDown className="hidden size-4 sm:block" aria-hidden />
       </button>
       {open && (
-        <div className="absolute top-full right-0 z-50 mt-2 w-60 rounded-card border border-line bg-surface p-2 shadow-xl">
+        <div className="absolute top-full right-0 z-50 mt-2 w-60 rounded-card border border-line bg-dropdown p-2 shadow-xl">
           {user ? (
             <>
               <p className="truncate px-3 py-2 text-sm font-semibold text-ink">{user.fullName}</p>

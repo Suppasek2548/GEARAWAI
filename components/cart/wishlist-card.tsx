@@ -48,7 +48,7 @@ export function WishlistCard({ line }: { line: WishlistLine }) {
     });
 
   return (
-    <article className="relative flex min-w-0 flex-col rounded-card border border-brand-secondary/50 bg-surface p-4">
+    <article className="relative flex min-w-0 flex-col rounded-card border border-brand-secondary/50 bg-card p-4">
       <button
         type="button"
         onClick={remove}

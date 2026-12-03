@@ -5,17 +5,17 @@ import { cn } from "@/lib/utils/cn";
 
 /* ---------------- Card ---------------- */
 export function Card({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("rounded-card border border-line bg-surface p-6", className)} {...props} />;
+  return <div className={cn("rounded-card border border-card-border bg-card p-6", className)} {...props} />;
 }
 
 /* ---------------- Badge (UI §1.6 — always text, never color alone §16.5) ---------------- */
 type BadgeTone = "sale" | "success" | "warning" | "danger" | "info" | "neutral";
 const tones: Record<BadgeTone, string> = {
-  sale: "bg-brand-lime text-on-highlight",
+  sale: "bg-highlight-bg text-on-highlight",
   success: "bg-success/15 text-success border border-success/40",
   warning: "bg-warning/15 text-warning border border-warning/40",
   danger: "bg-danger/15 text-danger border border-danger/40",
-  info: "bg-brand-accent/15 text-link border border-brand-accent/40",
+  info: "bg-info/15 text-link border border-info/40",
   neutral: "bg-elevated text-ink-soft border border-line",
 };
 
@@ -92,7 +92,7 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "flex min-h-[120px] min-w-0 flex-col justify-between rounded-card border border-line bg-surface p-4",
+        "flex min-h-[120px] min-w-0 flex-col justify-between rounded-card border border-card-border bg-card p-4",
         className,
       )}
     >

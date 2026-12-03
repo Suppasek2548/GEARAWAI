@@ -72,7 +72,7 @@ async function PaymentsTable({
               className={cn(
                 "rounded-full border px-3 py-1.5 text-sm",
                 active
-                  ? "border-brand-lime bg-brand-lime text-on-highlight"
+                  ? "border-highlight-bg bg-highlight-bg text-on-highlight"
                   : "border-line hover:border-brand-accent",
               )}
             >
@@ -101,7 +101,7 @@ async function PaymentsTable({
             return (
               <li
                 key={p.id}
-                className="flex flex-col gap-3 rounded-card border border-line bg-surface p-4 lg:flex-row lg:items-center"
+                className="flex flex-col gap-3 rounded-card border border-card-border bg-card p-4 lg:flex-row lg:items-center"
               >
                 <div className="min-w-0 flex-1 text-sm">
                   <Link

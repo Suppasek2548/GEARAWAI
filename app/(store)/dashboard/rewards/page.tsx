@@ -88,7 +88,7 @@ async function RewardsContent({
             return (
               <li
                 key={h.id}
-                className="flex flex-wrap items-center gap-3 rounded-card border border-line bg-surface p-4"
+                className="flex flex-wrap items-center gap-3 rounded-card border border-card-border bg-card p-4"
               >
                 <Gift className="size-6 text-link" aria-hidden />
                 <div className="min-w-0 flex-1">

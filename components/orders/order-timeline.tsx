@@ -47,7 +47,7 @@ export function OrderTimeline({
 
   return (
     <ol
-      className="grid grid-cols-5 gap-1 rounded-card border border-line bg-surface p-4"
+      className="grid grid-cols-5 gap-1 rounded-card border border-card-border bg-card p-4"
       aria-label="สถานะคำสั่งซื้อ"
     >
       {steps.map((s, i) => {
