@@ -145,9 +145,9 @@ const isRadius = (v: unknown): v is number =>
   Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 24;
 
 /** Re-checks a row against the contract (the database already enforces it); bad rows are skipped, not emitted. */
-export function isRenderableTheme(
-  r: ThemeRow,
-): r is ThemeRow & { tokens: ThemeTokens; base_mode: ThemeBaseMode } {
+export function isRenderableTheme<R extends ThemeRow>(
+  r: R,
+): r is R & { tokens: ThemeTokens; base_mode: ThemeBaseMode } {
   return (
     THEME_KEY_RE.test(r.key) &&
     isMode(r.base_mode) &&

@@ -1,51 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, Palette } from "lucide-react";
-import { toast } from "sonner";
 import { cn } from "@/lib/utils/cn";
-import {
-  THEME_EVENT,
-  currentThemePref,
-  resolveTheme,
-  setAccountTheme,
-  setGuestTheme,
-  themeConfig,
-  type ThemeScope,
-} from "@/lib/theme";
+import { resolveTheme } from "@/lib/theme";
 import type { ThemeConfig } from "@/lib/theme-tokens";
-import { setMyThemeAction } from "@/lib/actions/themes";
-
-type State = { cfg: ThemeConfig | null; pref: string; scope: ThemeScope };
-
-/** Published themes + the current choice, kept in step with <html> (other switchers, ThemeSync). */
-function useThemeChoice() {
-  const [state, setState] = useState<State>({ cfg: null, pref: "", scope: "guest" });
-  const [, startTransition] = useTransition();
-
-  useEffect(() => {
-    const read = () => setState({ cfg: themeConfig(), ...currentThemePref() });
-    read();
-    window.addEventListener(THEME_EVENT, read);
-    return () => window.removeEventListener(THEME_EVENT, read);
-  }, []);
-
-  /** "" = follow the site Default. Signed in: applied at once, saved to the account, rolled back on error. */
-  const choose = (pref: string) => {
-    const { pref: before, scope } = currentThemePref();
-    if (scope === "guest") return setGuestTheme(pref);
-    setAccountTheme(pref);
-    startTransition(async () => {
-      const res = await setMyThemeAction(pref);
-      if (!res.ok) {
-        setAccountTheme(before);
-        toast.error(res.message);
-      }
-    });
-  };
-
-  return [state, choose] as const;
-}
+import { useThemeChoice } from "./use-theme-choice";
 
 function Swatch({ canvas, accent }: { canvas: string; accent: string }) {
   return (
@@ -81,7 +41,7 @@ export function ThemeToggle({
   variant?: "menu" | "inline";
   className?: string;
 }) {
-  const [{ cfg, pref }, choose] = useThemeChoice();
+  const { cfg, pref, choose } = useThemeChoice();
   const [open, setOpen] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
 

@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   MapPinned,
   Package,
+  Palette,
   Ticket,
   UserRound,
   type LucideIcon,
@@ -17,7 +18,7 @@ import {
 import { cn } from "@/lib/utils/cn";
 import { LogoutButton } from "@/components/auth/logout-button";
 
-// UI §11.1 sidebar menu
+// UI §11.1 sidebar menu (+ Theme, D-30)
 const ITEMS: { href: string; label: string; icon: LucideIcon; exact?: boolean }[] = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard, exact: true },
   { href: "/dashboard/orders", label: "My Orders", icon: Package },
@@ -28,6 +29,7 @@ const ITEMS: { href: string; label: string; icon: LucideIcon; exact?: boolean }[
   { href: "/dashboard/bookings", label: "Bookings", icon: CalendarClock },
   { href: "/dashboard/wishlist", label: "Wishlist", icon: Heart },
   { href: "/dashboard/profile", label: "Profile", icon: UserRound },
+  { href: "/dashboard/appearance", label: "Theme", icon: Palette }, // D-30 · admins too (D-26)
 ];
 
 /**
