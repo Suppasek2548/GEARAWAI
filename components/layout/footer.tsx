@@ -76,7 +76,12 @@ export function Footer() {
 
       <div className="border-t border-line">
         <div className="container-page flex flex-col gap-1 py-4 text-xs text-ink-muted md:flex-row md:justify-between">
-          <p>© GEARAWAI — โครงงานเพื่อการศึกษา · ระบบชำระเงินเป็นระบบจำลอง</p>
+          <p>
+            © GEARAWAI — โครงงานเพื่อการศึกษา · ระบบชำระเงินเป็นระบบจำลอง ·{" "}
+            <Link href="/privacy" className="underline-offset-2 hover:text-ink hover:underline">
+              นโยบายความเป็นส่วนตัว
+            </Link>
+          </p>
           <p>ราคาและข้อมูลสินค้าเป็นข้อมูลตัวอย่างสำหรับโครงงานการศึกษา</p>
         </div>
       </div>
