@@ -286,7 +286,8 @@ export function ThemeEditor(props: Props) {
         {THEME_TOKEN_GROUPS.map((g) => (
           <fieldset
             key={g.title}
-            className="flex flex-col gap-3 rounded-card border border-card-border bg-card p-5"
+            // min-w-0: a fieldset defaults to min-width: min-content and would widen the page on phones
+            className="flex min-w-0 flex-col gap-3 rounded-card border border-card-border bg-card p-5"
           >
             <legend className="sr-only">{g.title}</legend>
             <h2 aria-hidden className="font-display text-lg font-semibold">
