@@ -6,6 +6,8 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { errorCode, GENERIC_ERROR, toThaiError } from "@/lib/errors";
 import { fieldErrors, type FieldErrors } from "@/lib/validation/auth";
+import { addressSchema } from "@/lib/validation/address";
+import { composeShippingAddress, SHIPPING_ADDRESS_MAX } from "@/lib/utils/address";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -45,11 +47,14 @@ const orderSchema = z.object({
     .string()
     .trim()
     .regex(/^[0-9+ -]{9,15}$/, "กรุณากรอกเบอร์โทร 9–15 หลัก (ตัวเลข + - หรือเว้นวรรค)"),
-  shippingAddress: z
-    .string()
-    .trim()
-    .min(10, "กรุณากรอกที่อยู่จัดส่งอย่างน้อย 10 ตัวอักษร")
-    .max(500, "ที่อยู่ยาวเกิน 500 ตัวอักษร"),
+  // D-29: the same fields and rules as "เพิ่มที่อยู่" (D-24); joined into orders.shipping_address below
+  ...addressSchema.pick({
+    addressLine: true,
+    subdistrict: true,
+    district: true,
+    postalCode: true,
+    province: true,
+  }).shape,
   note: z.string().trim().max(500, "หมายเหตุยาวเกิน 500 ตัวอักษร").optional(),
   couponCode: z.string().trim().max(40).optional(),
 });
@@ -70,7 +75,11 @@ export async function placeOrderAction(_prev: PlaceOrderState, formData: FormDat
   const raw = {
     recipientName: String(formData.get("recipientName") ?? ""),
     recipientPhone: String(formData.get("recipientPhone") ?? ""),
-    shippingAddress: String(formData.get("shippingAddress") ?? ""),
+    addressLine: String(formData.get("addressLine") ?? ""),
+    subdistrict: String(formData.get("subdistrict") ?? ""),
+    district: String(formData.get("district") ?? ""),
+    postalCode: String(formData.get("postalCode") ?? ""),
+    province: String(formData.get("province") ?? ""),
     note: String(formData.get("note") ?? ""),
     couponCode: String(formData.get("couponCode") ?? "").toUpperCase(),
   };
@@ -78,11 +87,17 @@ export async function placeOrderAction(_prev: PlaceOrderState, formData: FormDat
   if (!parsed.success) return { fieldErrors: fieldErrors(parsed.error), values: raw };
 
   const d = parsed.data;
+  const shippingAddress = composeShippingAddress(d);
+  if (shippingAddress.length > SHIPPING_ADDRESS_MAX)
+    return {
+      fieldErrors: { addressLine: `ที่อยู่รวมทุกช่องต้องไม่เกิน ${SHIPPING_ADDRESS_MAX} ตัวอักษร กรุณาย่อให้สั้นลง` },
+      values: raw,
+    };
   const supabase = await createClient();
   const { data: orderNumber, error } = await supabase.rpc("place_order", {
     p_recipient_name: d.recipientName,
     p_recipient_phone: d.recipientPhone,
-    p_shipping_address: d.shippingAddress,
+    p_shipping_address: shippingAddress,
     p_note: d.note || undefined,
     p_coupon_code: d.couponCode || undefined,
   });

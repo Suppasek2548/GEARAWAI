@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { getMyCart, getMyProfileForForms } from "@/lib/data/member";
+import { getMyAddresses, getMyCart, getMyProfileForForms } from "@/lib/data/member";
 import { getPublicSettings } from "@/lib/data/site";
 import { CheckoutForm } from "@/components/checkout/checkout-form";
 import { CheckoutStepper } from "@/components/checkout/stepper";
@@ -27,10 +27,11 @@ export default function CheckoutPage() {
 }
 
 async function CheckoutContent() {
-  const [lines, settings, profile] = await Promise.all([
+  const [lines, settings, profile, { addresses }] = await Promise.all([
     getMyCart(),
     getPublicSettings(),
     getMyProfileForForms(),
+    getMyAddresses(), // D-29: saved shipping addresses fill the checkout fields
   ]);
   // Nothing to buy, or something needs fixing first (S07-F05 check again at checkout)
   if (!lines.length || lines.some((l) => !l.isPurchasable)) redirect("/cart");
@@ -48,6 +49,7 @@ async function CheckoutContent() {
         phone: profile?.phone ?? null,
         address: profile?.address ?? null,
       }}
+      savedAddresses={addresses}
     />
   );
 }

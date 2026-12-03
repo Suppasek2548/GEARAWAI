@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useActionState, useState, useTransition } from "react";
 import { AlertCircle, Ticket, X } from "lucide-react";
 import { placeOrderAction, validateCouponAction, type PlaceOrderState } from "@/lib/actions/checkout";
-import type { CartLine } from "@/lib/data/member";
+import type { CartLine, MemberAddress } from "@/lib/data/member";
 import { formatTHB } from "@/lib/utils/format";
+import { formatAddressLines } from "@/lib/utils/address";
 import { Button } from "@/components/ui/button";
-import { Field, Input, Textarea } from "@/components/ui/field";
+import { Field, Input, Select, Textarea } from "@/components/ui/field";
 import { ProductImage } from "@/components/products/product-image";
 import { useFocusFirstError } from "@/hooks/use-focus-first-error";
 
@@ -16,21 +17,79 @@ type Props = {
   subtotal: number;
   shipping: { flatFee: number; freeMin: number };
   profile: { fullName: string; phone: string | null; address: string | null };
+  /** the member's own saved shipping addresses (D-24), newest first */
+  savedAddresses: MemberAddress[];
 };
+
+/** Recipient + the same address fields as "เพิ่มที่อยู่" (D-29). */
+type Ship = {
+  recipientName: string;
+  recipientPhone: string;
+  addressLine: string;
+  subdistrict: string;
+  district: string;
+  postalCode: string;
+  province: string;
+};
+const SHIP_KEYS = [
+  "recipientName",
+  "recipientPhone",
+  "addressLine",
+  "subdistrict",
+  "district",
+  "postalCode",
+  "province",
+] as const;
+
+const fromSaved = (a: MemberAddress): Ship => ({
+  recipientName: a.full_name,
+  recipientPhone: a.phone,
+  addressLine: a.address_line,
+  subdistrict: a.subdistrict,
+  district: a.district,
+  postalCode: a.postal_code,
+  province: a.province,
+});
+
+/**
+ * First values: the saved address the profile points at (the profile picker copies its text), else the
+ * newest saved address; with none saved, the name/phone/address typed on the profile.
+ */
+function initialShip(profile: Props["profile"], saved: MemberAddress[]): Ship {
+  const linked = saved.find((a) => formatAddressLines(a).join("\n") === profile.address) ?? saved[0];
+  if (linked) return fromSaved(linked);
+  return {
+    recipientName: profile.fullName,
+    recipientPhone: profile.phone ?? "",
+    addressLine: profile.address ?? "",
+    subdistrict: "",
+    district: "",
+    postalCode: "",
+    province: "",
+  };
+}
 
 /**
  * S09-F01–F05 Checkout: recipient + address, coupon (validate_coupon), summary, PLACE ORDER.
  * Totals shown here are a preview; place_order() recalculates everything in the database.
  */
-export function CheckoutForm({ lines, subtotal, shipping, profile }: Props) {
+export function CheckoutForm({ lines, subtotal, shipping, profile, savedAddresses }: Props) {
   const [state, action, placing] = useActionState<PlaceOrderState, FormData>(placeOrderAction, {});
   const [couponInput, setCouponInput] = useState(state.values?.couponCode ?? "");
   const [coupon, setCoupon] = useState<{ code: string; discount: number } | null>(null);
   const [couponMsg, setCouponMsg] = useState<string | null>(null);
   const [checking, startCheck] = useTransition();
-  const [address, setAddress] = useState(state.values?.shippingAddress ?? profile.address ?? "");
   const fe = state.fieldErrors ?? {};
   const v = state.values;
+  const [ship, setShip] = useState<Ship>(() => initialShip(profile, savedAddresses));
+  const set = (key: keyof Ship) => (e: { target: { value: string } }) =>
+    setShip((s) => ({ ...s, [key]: e.target.value }));
+  // which saved address the fields still match exactly (editing a field clears the selection)
+  const pickedId =
+    savedAddresses.find((a) => {
+      const f = fromSaved(a);
+      return SHIP_KEYS.every((k) => f[k] === ship[k]);
+    })?.id ?? "";
   const formRef = useFocusFirstError(state);
 
   const shippingFee = subtotal >= shipping.freeMin ? 0 : shipping.flatFee; // D-04: before coupon
@@ -82,6 +141,41 @@ export function CheckoutForm({ lines, subtotal, shipping, profile }: Props) {
           </div>
         )}
 
+        {/* D-29: pick a saved address → every field below is filled; still editable before ordering */}
+        {savedAddresses.length > 0 ? (
+          <Field
+            id="savedAddress"
+            label="เลือกจากที่อยู่ที่บันทึกไว้"
+            hint="เลือกแล้วระบบจะเติมข้อมูลด้านล่างให้ แก้ไขต่อได้ก่อนสั่งซื้อ"
+          >
+            <Select
+              id="savedAddress"
+              value={pickedId}
+              onChange={(e) => {
+                const a = savedAddresses.find((x) => x.id === e.target.value);
+                if (a) setShip(fromSaved(a));
+              }}
+            >
+              <option value="" disabled>
+                — กรอกเอง / เลือกที่อยู่ ({savedAddresses.length} รายการ) —
+              </option>
+              {savedAddresses.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.full_name} — {a.address_line}, {a.province} {a.postal_code}
+                </option>
+              ))}
+            </Select>
+          </Field>
+        ) : (
+          <p className="text-sm text-ink-soft">
+            ยังไม่มีที่อยู่ที่บันทึกไว้ —{" "}
+            <Link href="/dashboard/addresses/new" className="text-link hover:underline">
+              เพิ่มที่อยู่สำหรับจัดส่ง
+            </Link>{" "}
+            ไว้ใช้ครั้งต่อไป
+          </p>
+        )}
+
         <div className="grid gap-4 sm:grid-cols-2">
           <Field id="recipientName" label="ชื่อผู้รับ" error={fe.recipientName} required>
             <Input
@@ -89,7 +183,8 @@ export function CheckoutForm({ lines, subtotal, shipping, profile }: Props) {
               name="recipientName"
               autoComplete="name"
               maxLength={100}
-              defaultValue={v?.recipientName ?? profile.fullName}
+              value={ship.recipientName}
+              onChange={set("recipientName")}
               invalid={Boolean(fe.recipientName)}
               required
             />
@@ -102,36 +197,84 @@ export function CheckoutForm({ lines, subtotal, shipping, profile }: Props) {
               inputMode="tel"
               autoComplete="tel"
               maxLength={15}
-              defaultValue={v?.recipientPhone ?? profile.phone ?? ""}
+              placeholder="0812345678"
+              value={ship.recipientPhone}
+              onChange={set("recipientPhone")}
               invalid={Boolean(fe.recipientPhone)}
               required
             />
           </Field>
         </div>
-        <Field id="shippingAddress" label="ที่อยู่จัดส่ง" error={fe.shippingAddress} required>
+
+        <Field
+          id="addressLine"
+          label="ที่อยู่"
+          hint="บ้านเลขที่ หมู่บ้าน อาคาร ซอย ถนน ฯลฯ"
+          error={fe.addressLine}
+          required
+        >
           <Textarea
-            id="shippingAddress"
-            name="shippingAddress"
+            id="addressLine"
+            name="addressLine"
+            rows={3}
+            maxLength={300}
             autoComplete="street-address"
-            maxLength={500}
-            value={address}
-            onChange={(e) => setAddress(e.target.value)}
-            className="min-h-28"
-            invalid={Boolean(fe.shippingAddress)}
+            value={ship.addressLine}
+            onChange={set("addressLine")}
+            invalid={Boolean(fe.addressLine)}
             required
           />
         </Field>
-        {profile.address && (
-          <label className="flex cursor-pointer items-center gap-3 text-sm text-ink-soft">
-            <input
-              type="checkbox"
-              className="size-[18px] accent-highlight"
-              checked={address === profile.address}
-              onChange={(e) => setAddress(e.target.checked ? profile.address! : "")}
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field id="subdistrict" label="ตำบล / แขวง" error={fe.subdistrict} required>
+            <Input
+              id="subdistrict"
+              name="subdistrict"
+              maxLength={100}
+              value={ship.subdistrict}
+              onChange={set("subdistrict")}
+              invalid={Boolean(fe.subdistrict)}
+              required
             />
-            ใช้ที่อยู่จากโปรไฟล์
-          </label>
-        )}
+          </Field>
+          <Field id="district" label="อำเภอ / เขต" error={fe.district} required>
+            <Input
+              id="district"
+              name="district"
+              maxLength={100}
+              value={ship.district}
+              onChange={set("district")}
+              invalid={Boolean(fe.district)}
+              required
+            />
+          </Field>
+          <Field id="postalCode" label="รหัสไปรษณีย์" error={fe.postalCode} required>
+            <Input
+              id="postalCode"
+              name="postalCode"
+              inputMode="numeric"
+              autoComplete="postal-code"
+              maxLength={5}
+              value={ship.postalCode}
+              onChange={set("postalCode")}
+              invalid={Boolean(fe.postalCode)}
+              required
+            />
+          </Field>
+          <Field id="province" label="จังหวัด" error={fe.province} required>
+            <Input
+              id="province"
+              name="province"
+              maxLength={100}
+              value={ship.province}
+              onChange={set("province")}
+              invalid={Boolean(fe.province)}
+              required
+            />
+          </Field>
+        </div>
+
         <Field id="note" label="หมายเหตุ (ไม่บังคับ)" error={fe.note}>
           <Input id="note" name="note" maxLength={500} defaultValue={v?.note} invalid={Boolean(fe.note)} />
         </Field>
