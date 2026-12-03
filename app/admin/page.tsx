@@ -77,7 +77,7 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/admin">["s
         <span>
           <strong className="text-warning">Dashboard นี้รวม Demo Data เสมอ</strong> — หากต้องการตัวเลขที่ไม่รวม Demo
           Data ให้ใช้หน้า{" "}
-          <Link href="/admin/reports" className="text-brand-accent hover:underline">
+          <Link href="/admin/reports" className="text-link hover:underline">
             Reports
           </Link>{" "}
           ซึ่งเลือกเปิด/ปิด Demo Data ได้
@@ -175,8 +175,8 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/admin">["s
           <ul className="flex flex-col divide-y divide-line">
             {tasks.map((t) => (
               <li key={t.href}>
-                <Link href={t.href} className="flex items-center gap-3 py-2.5 hover:text-brand-accent">
-                  <t.icon className="size-5 text-brand-accent" aria-hidden />
+                <Link href={t.href} className="flex items-center gap-3 py-2.5 hover:text-link">
+                  <t.icon className="size-5 text-link" aria-hidden />
                   <span className="flex-1">{t.label}</span>
                   <span className={t.count ? "font-semibold text-warning" : "text-ink-muted"}>{t.count}</span>
                 </Link>
@@ -192,7 +192,7 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/admin">["s
               </h2>
               <p className="text-xs text-ink-muted">สต็อกปัจจุบัน — ไม่ขึ้นกับช่วงวันที่</p>
             </div>
-            <Link href="/admin/stock" className="text-sm text-brand-accent hover:underline">
+            <Link href="/admin/stock" className="text-sm text-link hover:underline">
               Stock
             </Link>
           </div>
@@ -208,7 +208,7 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/admin">["s
                   />
                   <Link
                     href={`/admin/stock?product=${p.id}`}
-                    className="min-w-0 flex-1 truncate hover:text-brand-accent"
+                    className="min-w-0 flex-1 truncate hover:text-link"
                   >
                     {p.name}
                   </Link>

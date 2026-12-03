@@ -96,9 +96,7 @@ export function PaymentForm({
             key={value}
             className={cn(
               "flex cursor-pointer items-center gap-3 rounded-card border p-4 transition-colors",
-              method === value
-                ? "border-brand-lime bg-brand-lime/5"
-                : "border-line hover:border-brand-accent",
+              method === value ? "border-highlight bg-highlight/5" : "border-line hover:border-brand-accent",
             )}
           >
             <input
@@ -107,10 +105,10 @@ export function PaymentForm({
               value={value}
               checked={method === value}
               onChange={() => setMethod(value)}
-              className="size-[18px] accent-brand-lime"
+              className="size-[18px] accent-highlight"
             />
             <span className="flex size-12 items-center justify-center rounded-btn bg-elevated">
-              <Icon className="size-6 text-brand-accent" aria-hidden />
+              <Icon className="size-6 text-link" aria-hidden />
             </span>
             <span className="font-semibold">{label}</span>
           </label>
@@ -119,7 +117,7 @@ export function PaymentForm({
 
       <div className="flex flex-col items-center gap-3 rounded-card border border-dashed border-warning/50 bg-canvas p-6 text-center">
         <p className="text-sm text-ink-soft">ยอดที่ต้องชำระ</p>
-        <p className="font-display text-3xl font-bold text-brand-lime">{formatTHB(total)}</p>
+        <p className="font-display text-3xl font-bold text-highlight">{formatTHB(total)}</p>
         {method === "promptpay_demo" ? (
           qrImageUrl ? (
             <>
@@ -171,7 +169,7 @@ export function PaymentForm({
         <span className="text-sm font-medium text-ink-soft">แนบสลิป (ไม่บังคับ)</span>
         {file ? (
           <div className="flex items-center gap-3 rounded-btn border border-line bg-surface p-3 text-sm">
-            <ImageUp className="size-5 text-brand-accent" aria-hidden />
+            <ImageUp className="size-5 text-link" aria-hidden />
             <span className="flex-1 truncate">{file.name}</span>
             <span className="text-ink-muted">{(file.size / 1024).toFixed(0)} KB</span>
             <button

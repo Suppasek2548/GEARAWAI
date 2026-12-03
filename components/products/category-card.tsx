@@ -11,7 +11,7 @@ export function CategoryCard({ category }: { category: CategoryOption }) {
       href={`/shop?category=${category.slug}`}
       className="group flex h-full flex-col items-center gap-3 rounded-card border border-line bg-surface p-4 text-center transition-all hover:-translate-y-1 hover:border-brand-accent hover:shadow-glow"
     >
-      <div className="relative flex aspect-square w-full max-w-36 items-center justify-center overflow-hidden rounded-card bg-brand-gradient">
+      <div className="relative flex aspect-square w-full max-w-36 items-center justify-center overflow-hidden rounded-card bg-brand-gradient scheme-dark">
         {category.imageUrl ? (
           <Image src={category.imageUrl} alt="" fill sizes="144px" className="object-cover" />
         ) : (

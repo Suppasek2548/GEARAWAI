@@ -97,11 +97,11 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/dashboard"
             <h2 id="points-heading" className="font-display text-xl font-semibold">
               Points
             </h2>
-            <Link href="/dashboard/rewards" className="text-sm text-brand-accent hover:underline">
+            <Link href="/dashboard/rewards" className="text-sm text-link hover:underline">
               แลกของรางวัล →
             </Link>
           </div>
-          <p className="font-display text-4xl font-bold text-brand-lime">
+          <p className="font-display text-4xl font-bold text-highlight">
             {user.pointsBalance.toLocaleString("th-TH")} <span className="text-lg text-ink-soft">pts</span>
           </p>
           <div
@@ -129,14 +129,14 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/dashboard"
           <h2 id="recent-heading" className="font-display text-xl font-semibold">
             Recent Orders
           </h2>
-          <Link href="/dashboard/orders" className="text-sm text-brand-accent hover:underline">
+          <Link href="/dashboard/orders" className="text-sm text-link hover:underline">
             View all →
           </Link>
         </div>
         {recent.length === 0 ? (
           <p className="rounded-card border border-line bg-surface p-6 text-ink-soft">
             ยังไม่มีคำสั่งซื้อ —{" "}
-            <Link href="/shop" className="text-brand-accent hover:underline">
+            <Link href="/shop" className="text-link hover:underline">
               เลือกซื้อสินค้า
             </Link>
           </p>

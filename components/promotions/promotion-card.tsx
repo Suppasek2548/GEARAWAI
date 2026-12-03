@@ -23,7 +23,7 @@ export function PromotionCard({
     <Link
       href={`/deals#${promotion.slug}`}
       className={cn(
-        "group relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-card border border-brand-secondary/60 bg-brand-gradient p-6 transition-all hover:-translate-y-1 hover:shadow-glow",
+        "group relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-card border border-brand-secondary/60 bg-brand-gradient p-6 scheme-dark transition-all hover:-translate-y-1 hover:shadow-glow",
         // desktop (≥1024px): banner at full colour on the plain canvas — no brand-gradient wash
         promotion.bannerDesktopUrl && "lg:bg-canvas lg:bg-none",
       )}
@@ -49,8 +49,8 @@ export function PromotionCard({
         </>
       )}
       <div className="relative flex items-start justify-between gap-3">
-        <Megaphone className="size-8 text-brand-lime" aria-hidden />
-        <span className="rounded-full bg-brand-lime px-3 py-1 text-sm font-bold text-canvas">
+        <Megaphone className="size-8 text-highlight" aria-hidden />
+        <span className="rounded-full bg-brand-lime px-3 py-1 text-sm font-bold text-on-highlight">
           {discountLabel(promotion)}
         </span>
       </div>

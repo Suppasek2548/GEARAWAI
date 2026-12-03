@@ -175,7 +175,7 @@ async function List({ searchParams }: { searchParams: PageProps<"/admin/products
             name="featured"
             value="1"
             defaultChecked={featured}
-            className="size-[18px] accent-brand-lime"
+            className="size-[18px] accent-highlight"
           />
           Featured
         </label>
@@ -227,7 +227,7 @@ async function List({ searchParams }: { searchParams: PageProps<"/admin/products
                 </td>
                 <td className={`${td} font-mono text-xs`}>{p.sku}</td>
                 <td className={`${td} font-semibold`}>
-                  <Link href={`/admin/products/${p.id}`} className="hover:text-brand-accent">
+                  <Link href={`/admin/products/${p.id}`} className="hover:text-link">
                     {p.name}
                   </Link>
                   {p.is_demo && <Badge className="ml-2">Demo</Badge>}
@@ -239,7 +239,7 @@ async function List({ searchParams }: { searchParams: PageProps<"/admin/products
                 </td>
                 <td className={`${td} text-right`}>
                   {formatTHB(p.price)}
-                  {p.sale_price && <div className="text-xs text-brand-lime">{formatTHB(p.sale_price)}</div>}
+                  {p.sale_price && <div className="text-xs text-highlight">{formatTHB(p.sale_price)}</div>}
                 </td>
                 <td
                   className={cn(
@@ -274,7 +274,7 @@ async function List({ searchParams }: { searchParams: PageProps<"/admin/products
                     label={p.is_featured ? "★" : "☆"}
                     variant="ghost"
                     ariaLabel={p.is_featured ? `นำ ${p.name} ออกจากสินค้าแนะนำ` : `ตั้ง ${p.name} เป็นสินค้าแนะนำ`}
-                    className={p.is_featured ? "text-brand-lime" : ""}
+                    className={p.is_featured ? "text-highlight" : ""}
                     run={async () => {
                       "use server";
                       return setProductFlagAction(p.id, "is_featured", !p.is_featured);

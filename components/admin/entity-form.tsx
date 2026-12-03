@@ -204,7 +204,7 @@ export function EntityForm({
                     name={f.name}
                     value="on"
                     defaultChecked={Boolean(v(f.name))}
-                    className="size-[18px] accent-brand-lime"
+                    className="size-[18px] accent-highlight"
                   />
                   <span>
                     {f.label}

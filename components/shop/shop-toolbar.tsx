@@ -63,7 +63,7 @@ export function ShopToolbar({ categories, brands }: { categories: CategoryOption
           onChange={(e) => setTerm(e.target.value)}
           placeholder="ค้นหาสินค้า หรือแบรนด์..."
           maxLength={80}
-          className="h-11 w-full rounded-btn border border-line bg-surface pr-10 pl-11 text-ink placeholder:text-ink-muted focus-visible:border-brand-lime [&::-webkit-search-cancel-button]:hidden"
+          className="h-11 w-full rounded-btn border border-line bg-surface pr-10 pl-11 text-ink placeholder:text-ink-muted focus-visible:border-focus [&::-webkit-search-cancel-button]:hidden"
         />
         {term && (
           <button
@@ -81,7 +81,7 @@ export function ShopToolbar({ categories, brands }: { categories: CategoryOption
       </form>
 
       <div className="flex items-center gap-2 md:ml-auto">
-        {pending && <Loader2 className="size-5 animate-spin text-brand-accent" aria-label="กำลังโหลด" />}
+        {pending && <Loader2 className="size-5 animate-spin text-link" aria-label="กำลังโหลด" />}
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}

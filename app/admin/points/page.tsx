@@ -51,7 +51,7 @@ async function Content({ searchParams }: { searchParams: PageProps<"/admin/point
         </p>
         <p className="text-ink-soft">
           ตัวอย่าง: ยอดสินค้า {formatTHB(4990)} ไม่มีคูปอง → {Math.floor(4990 / rate)} คะแนน ·{" "}
-          <Link href="/admin/settings?tab=commerce" className="text-brand-accent hover:underline">
+          <Link href="/admin/settings?tab=commerce" className="text-link hover:underline">
             แก้อัตราที่ Settings → Commerce
           </Link>
         </p>
@@ -71,7 +71,7 @@ async function Content({ searchParams }: { searchParams: PageProps<"/admin/point
           ประวัติคะแนน{userId ? " (สมาชิกที่เลือก)" : " (ล่าสุด 100 รายการ)"}
         </h2>
         {userId && (
-          <Link href="/admin/points" className="text-sm text-brand-accent hover:underline">
+          <Link href="/admin/points" className="text-sm text-link hover:underline">
             ดูทั้งหมด
           </Link>
         )}

@@ -37,7 +37,7 @@ async function SuccessContent({
   if (!order) notFound();
   return (
     <section className="mx-auto flex max-w-xl flex-col items-center gap-4 rounded-card border border-line bg-surface p-8 text-center">
-      <Clock className="size-16 text-brand-accent" aria-hidden strokeWidth={1.5} />
+      <Clock className="size-16 text-link" aria-hidden strokeWidth={1.5} />
       <h1 className="font-display text-2xl font-bold">ส่งข้อมูลการแจ้งชำระเรียบร้อย รอผู้ดูแลตรวจสอบ</h1>
       <p className="text-ink-soft">
         เลขที่คำสั่งซื้อ <span className="font-mono font-semibold text-ink">{order.order_number}</span>

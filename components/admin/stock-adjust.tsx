@@ -78,7 +78,7 @@ export function StockAdjustButton({
                     name="stock-type"
                     checked={type === v}
                     onChange={() => setType(v)}
-                    className="accent-brand-lime"
+                    className="accent-highlight"
                   />
                   {l}
                 </label>

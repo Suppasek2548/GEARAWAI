@@ -65,10 +65,10 @@ export function MediaLibrary({
         className={cn(
           "flex w-full max-w-[500px] flex-col items-center justify-center gap-3 rounded-card border-2 border-dashed p-6 text-center",
           "min-h-[220px] md:min-h-[300px]",
-          drag ? "border-brand-lime bg-brand-lime/5" : "border-line",
+          drag ? "border-highlight bg-highlight/5" : "border-line",
         )}
       >
-        <UploadCloud className="size-10 text-brand-accent" aria-hidden />
+        <UploadCloud className="size-10 text-link" aria-hidden />
         <p className="text-sm text-ink-soft">ลากไฟล์มาวางที่นี่ หรือ</p>
         <div className="flex flex-wrap items-center justify-center gap-2">
           <label htmlFor="upload-category" className="text-sm">
@@ -88,7 +88,7 @@ export function MediaLibrary({
           </select>
           <label
             className={cn(
-              "inline-flex h-10 cursor-pointer items-center rounded-btn bg-brand-lime px-4 text-sm font-semibold text-canvas",
+              "inline-flex h-10 cursor-pointer items-center rounded-btn bg-brand-lime px-4 text-sm font-semibold text-on-highlight",
               uploading && "pointer-events-none opacity-60",
             )}
           >

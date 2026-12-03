@@ -50,7 +50,7 @@ export function DashboardNav() {
                 className={cn(
                   "flex h-11 items-center gap-3 rounded-btn px-3 text-sm whitespace-nowrap transition-colors md:justify-center lg:justify-start",
                   active
-                    ? "bg-brand-primary font-semibold text-ink"
+                    ? "bg-brand-primary font-semibold text-on-primary"
                     : "border border-line text-ink-soft hover:bg-elevated hover:text-ink md:border-transparent",
                 )}
               >

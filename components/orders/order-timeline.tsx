@@ -62,7 +62,7 @@ export function OrderTimeline({
               className={cn(
                 "flex size-8 items-center justify-center rounded-full border",
                 done ? "border-success bg-success text-canvas" : "border-line text-ink-muted",
-                i === current && "ring-2 ring-brand-lime ring-offset-2 ring-offset-surface",
+                i === current && "ring-2 ring-highlight ring-offset-2 ring-offset-surface",
               )}
             >
               {done ? <Check className="size-4" aria-hidden /> : i + 1}

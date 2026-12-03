@@ -19,7 +19,7 @@ export function Price({
     <div className={cn("flex flex-wrap items-baseline gap-x-2", className)}>
       <span
         className={cn(
-          "font-display font-bold text-brand-lime",
+          "font-display font-bold text-highlight",
           size === "lg" ? "text-3xl" : "text-lg md:text-xl",
         )}
       >

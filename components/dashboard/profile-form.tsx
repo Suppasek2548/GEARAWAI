@@ -182,7 +182,7 @@ export function ProfileForm({
             ) : (
               <p className="text-sm text-ink-soft">
                 ยังไม่มีที่อยู่ที่บันทึกไว้ —{" "}
-                <Link href="/dashboard/addresses/new" className="text-brand-accent hover:underline">
+                <Link href="/dashboard/addresses/new" className="text-link hover:underline">
                   เพิ่มที่อยู่สำหรับจัดส่ง
                 </Link>
               </p>

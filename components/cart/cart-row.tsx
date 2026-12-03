@@ -56,7 +56,7 @@ export function CartRow({ line }: { line: CartLine }) {
         <div className="min-w-0 flex-1">
           <Link
             href={`/shop/${line.slug}`}
-            className="line-clamp-2 pr-10 font-semibold hover:text-brand-accent md:pr-0"
+            className="line-clamp-2 pr-10 font-semibold hover:text-link md:pr-0"
           >
             {line.name}
           </Link>

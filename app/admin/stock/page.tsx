@@ -101,7 +101,7 @@ async function StockContent({ searchParams }: { searchParams: PageProps<"/admin/
                   <td className={td}>
                     <Link
                       href={`/admin/stock?product=${p.id}${filter ? `&filter=${filter}` : ""}`}
-                      className="font-semibold hover:text-brand-accent"
+                      className="font-semibold hover:text-link"
                     >
                       {p.name}
                     </Link>

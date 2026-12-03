@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils/cn";
 
 export const controlClasses = cn(
   "w-full rounded-btn border border-line bg-canvas px-4 text-ink placeholder:text-ink-muted",
-  "transition-colors focus-visible:border-brand-lime focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand-lime",
+  "transition-colors focus-visible:border-focus focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-focus",
   "disabled:cursor-not-allowed disabled:opacity-60",
   "aria-invalid:border-danger",
 );

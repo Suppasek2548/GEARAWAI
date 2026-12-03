@@ -44,7 +44,7 @@ export function BirthDateForm({
       className="flex scroll-mt-28 flex-col gap-4 rounded-card border border-line bg-surface p-6"
     >
       <h2 id="bd-heading" className="flex items-center gap-2 font-display text-xl font-semibold">
-        <Cake className="size-5 text-brand-lime" aria-hidden /> วันเกิด
+        <Cake className="size-5 text-highlight" aria-hidden /> วันเกิด
       </h2>
       {birthDate && (
         <p className="text-ink-soft">

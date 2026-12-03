@@ -59,13 +59,13 @@ async function PointsContent({
   return (
     <>
       <div className="grid gap-4 lg:grid-cols-[320px_1fr]">
-        <section className="flex min-h-40 items-center gap-4 rounded-card bg-brand-gradient p-6">
+        <section className="flex min-h-40 items-center gap-4 rounded-card bg-brand-gradient p-6 scheme-dark">
           <span className="flex size-16 shrink-0 items-center justify-center rounded-card bg-canvas/40">
-            <Coins className="size-9 text-brand-lime" aria-hidden />
+            <Coins className="size-9 text-highlight" aria-hidden />
           </span>
           <div>
             <p className="text-sm text-ink-soft">คะแนนคงเหลือ</p>
-            <p className="font-display text-4xl font-bold text-brand-lime">
+            <p className="font-display text-4xl font-bold text-highlight">
               {user.pointsBalance.toLocaleString("th-TH")}
             </p>
             <Link href="/dashboard/rewards" className="text-sm font-semibold hover:underline">
@@ -102,7 +102,7 @@ async function PointsContent({
               className={cn(
                 "rounded-full border px-3 py-1.5 text-sm",
                 t === type
-                  ? "border-brand-lime bg-brand-lime text-canvas"
+                  ? "border-brand-lime bg-brand-lime text-on-highlight"
                   : "border-line hover:border-brand-accent",
               )}
             >
@@ -148,7 +148,7 @@ async function PointsContent({
                         {r.orders?.order_number ? (
                           <Link
                             href={`/dashboard/orders/${r.orders.order_number}`}
-                            className="font-mono text-brand-accent hover:underline"
+                            className="font-mono text-link hover:underline"
                           >
                             {r.orders.order_number}
                           </Link>

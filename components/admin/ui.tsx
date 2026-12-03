@@ -63,7 +63,7 @@ export function FilterLinks({
           className={cn(
             "rounded-full border px-3 py-1.5 text-sm",
             i.value === current
-              ? "border-brand-lime bg-brand-lime text-canvas"
+              ? "border-brand-lime bg-brand-lime text-on-highlight"
               : "border-line hover:border-brand-accent",
           )}
         >

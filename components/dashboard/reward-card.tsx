@@ -26,17 +26,17 @@ export function RewardCard({ reward, balance }: { reward: Reward; balance: numbe
 
   return (
     <article className="flex min-w-0 flex-col gap-3 rounded-card border border-line bg-surface p-4">
-      <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-card bg-brand-gradient">
+      <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-card bg-brand-gradient scheme-dark">
         {reward.image_url ? (
           <Image src={reward.image_url} alt={reward.name} fill sizes="240px" className="object-cover" />
         ) : (
-          <Gift className="size-16 text-brand-lime" aria-hidden strokeWidth={1.5} />
+          <Gift className="size-16 text-highlight" aria-hidden strokeWidth={1.5} />
         )}
       </div>
       <h3 className="line-clamp-2 min-h-[2.75rem] font-semibold">{reward.name}</h3>
       {reward.description && <p className="line-clamp-2 text-sm text-ink-soft">{reward.description}</p>}
       <div className="mt-auto flex items-center justify-between text-sm">
-        <span className="inline-flex items-center gap-1 font-display text-lg font-bold text-brand-lime">
+        <span className="inline-flex items-center gap-1 font-display text-lg font-bold text-highlight">
           <Coins className="size-5" aria-hidden />
           {reward.points_required.toLocaleString("th-TH")}
         </span>

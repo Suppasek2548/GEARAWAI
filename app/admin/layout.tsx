@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { ExternalLink } from "lucide-react";
 import { getCurrentUser, isActiveAdmin } from "@/lib/auth/dal";
 import { Logo } from "@/components/layout/logo";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Skeleton } from "@/components/ui/misc";
 import { ForbiddenView } from "@/components/auth/forbidden-view";
 import { LogoutButton } from "@/components/auth/logout-button";
@@ -46,11 +47,12 @@ async function AdminGate({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b border-line bg-surface px-4 md:px-6 print:hidden">
         <Logo href="/admin" />
-        <span className="hidden rounded-full bg-brand-primary px-2.5 py-0.5 text-xs font-semibold sm:inline">
+        <span className="hidden rounded-full bg-brand-primary px-2.5 py-0.5 text-xs font-semibold text-on-primary sm:inline">
           Admin
         </span>
         <div className="ml-auto flex items-center gap-2">
           <span className="hidden max-w-48 truncate text-sm text-ink-soft md:inline">{user.fullName}</span>
+          <ThemeToggle />
           <Link
             href="/"
             target="_blank"

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils/cn";
 const pill = (on: boolean) =>
   cn(
     "inline-flex h-10 items-center rounded-full border px-3 text-sm",
-    on ? "border-brand-lime bg-brand-lime text-canvas" : "border-line hover:border-brand-accent",
+    on ? "border-brand-lime bg-brand-lime text-on-highlight" : "border-line hover:border-brand-accent",
   );
 
 /** Date filter shared by Dashboard + every Reports tab (ADMIN §4.16 — Thai dates, last day inclusive). */

@@ -72,7 +72,7 @@ export default function PrivacyPage() {
                 href="https://myaccount.google.com/permissions"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-brand-accent hover:underline"
+                className="text-link hover:underline"
               >
                 myaccount.google.com/permissions
               </a>
@@ -131,11 +131,11 @@ export default function PrivacyPage() {
             <ul className="list-disc space-y-1.5 pl-5">
               <li>
                 ดูและแก้ไขข้อมูลส่วนตัวได้ที่หน้า{" "}
-                <Link href="/dashboard/profile" className="text-brand-accent hover:underline">
+                <Link href="/dashboard/profile" className="text-link hover:underline">
                   Profile
                 </Link>{" "}
                 และจัดการที่อยู่ได้ที่หน้า{" "}
-                <Link href="/dashboard/addresses" className="text-brand-accent hover:underline">
+                <Link href="/dashboard/addresses" className="text-link hover:underline">
                   ที่อยู่สำหรับจัดส่ง
                 </Link>
               </li>
@@ -197,7 +197,7 @@ async function PrivacyContact() {
         {c.email && (
           <li>
             อีเมล:{" "}
-            <a href={`mailto:${c.email}`} className="break-all text-brand-accent hover:underline">
+            <a href={`mailto:${c.email}`} className="break-all text-link hover:underline">
               {c.email}
             </a>
           </li>
@@ -205,7 +205,7 @@ async function PrivacyContact() {
         {c.phone && <li>โทร: {c.phone}</li>}
         <li>
           แบบฟอร์ม{" "}
-          <Link href="/contact" className="text-brand-accent hover:underline">
+          <Link href="/contact" className="text-link hover:underline">
             ติดต่อเรา
           </Link>
         </li>

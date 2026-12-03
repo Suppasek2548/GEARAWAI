@@ -67,7 +67,7 @@ async function List() {
           return (
             <tr key={p.id} className="border-t border-line">
               <td className={`${td} font-semibold`}>
-                <Link href={`/admin/promotions/${p.id}`} className="hover:text-brand-accent">
+                <Link href={`/admin/promotions/${p.id}`} className="hover:text-link">
                   {p.name}
                 </Link>
                 {p.is_demo && <Badge className="ml-2">Demo</Badge>}

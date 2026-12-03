@@ -99,7 +99,7 @@ function FilterForm({
     onDone?.();
   };
 
-  const checkbox = "size-[18px] cursor-pointer accent-brand-lime";
+  const checkbox = "size-[18px] cursor-pointer accent-highlight";
 
   return (
     <div className="flex flex-col gap-1">

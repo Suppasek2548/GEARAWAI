@@ -139,7 +139,7 @@ export function RegisterForm() {
 
       <p className="text-center text-sm text-ink-soft">
         มีบัญชีแล้ว?{" "}
-        <Link href="/login" className="font-semibold text-brand-accent hover:underline">
+        <Link href="/login" className="font-semibold text-link hover:underline">
           Login
         </Link>
       </p>

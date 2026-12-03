@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Chakra_Petch, IBM_Plex_Sans_Thai } from "next/font/google";
-import { Toaster } from "sonner";
+import { THEME_COLORS, THEME_INIT_SCRIPT } from "@/lib/theme";
+import { ThemedToaster } from "@/components/layout/themed-toaster";
 import "./globals.css";
 
 // M17 (proposed): Chakra Petch for headings/prices, IBM Plex Sans Thai for body — both include Thai glyphs
@@ -27,16 +28,26 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0b1e",
-  colorScheme: "dark",
+  themeColor: THEME_COLORS.dark, // the toggle updates it when the user picks Light (D-28)
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="th" className={`${chakra.variable} ${plexThai.variable} h-full`}>
+    // data-theme="dark" is the default (D-28); the inline script may switch it to light before first paint,
+    // which is why React must not warn about the attribute differing from the server HTML.
+    <html
+      lang="th"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${chakra.variable} ${plexThai.variable} h-full`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col">
         {children}
-        <Toaster theme="dark" position="top-right" duration={4000} visibleToasts={3} richColors closeButton />
+        <ThemedToaster />
       </body>
     </html>
   );

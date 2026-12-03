@@ -22,7 +22,10 @@ export function MemberAvatar({
     .toUpperCase();
   return (
     <div
-      className={cn("relative shrink-0 overflow-hidden rounded-full bg-brand-gradient", className)}
+      className={cn(
+        "relative shrink-0 overflow-hidden rounded-full bg-brand-gradient scheme-dark",
+        className,
+      )}
       style={{ width: size, height: size }}
     >
       {url ? (

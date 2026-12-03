@@ -9,7 +9,7 @@ import { getPublicSettings } from "@/lib/data/site";
  */
 export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="relative overflow-hidden bg-brand-gradient">
+    <div className="relative overflow-hidden bg-brand-gradient scheme-dark">
       <Suspense fallback={null}>
         <PageBannerImage />
       </Suspense>

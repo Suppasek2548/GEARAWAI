@@ -125,7 +125,7 @@ export function BookingForm({ services, today, maxDate, timeSlots, closedWeekday
               className={cn(
                 "flex cursor-pointer flex-col gap-2 rounded-card border p-4 transition-colors",
                 serviceId === s.id
-                  ? "border-brand-lime bg-brand-lime/5"
+                  ? "border-highlight bg-highlight/5"
                   : "border-line hover:border-brand-accent",
               )}
             >
@@ -139,14 +139,14 @@ export function BookingForm({ services, today, maxDate, timeSlots, closedWeekday
                     setServiceId(s.id);
                     setSlot("");
                   }}
-                  className="size-[18px] accent-brand-lime"
+                  className="size-[18px] accent-highlight"
                 />
-                <Wrench className="size-5 text-brand-accent" aria-hidden />
+                <Wrench className="size-5 text-link" aria-hidden />
                 <span className="font-semibold">{s.name}</span>
               </span>
               {s.description && <span className="text-sm text-ink-soft">{s.description}</span>}
               <span className="mt-auto flex items-center justify-between text-sm">
-                <span className="font-display font-bold text-brand-lime">{formatTHB(s.price)}</span>
+                <span className="font-display font-bold text-highlight">{formatTHB(s.price)}</span>
                 <span className="inline-flex items-center gap-1 text-ink-muted">
                   <Clock className="size-4" aria-hidden />
                   {s.durationMinutes} นาที
@@ -195,7 +195,7 @@ export function BookingForm({ services, today, maxDate, timeSlots, closedWeekday
                   className={cn(
                     "h-11 w-40 cursor-pointer rounded-btn border text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40",
                     slot === s
-                      ? "border-brand-lime bg-brand-lime text-canvas"
+                      ? "border-brand-lime bg-brand-lime text-on-highlight"
                       : "border-line hover:border-brand-accent",
                   )}
                 >
@@ -250,7 +250,7 @@ export function BookingForm({ services, today, maxDate, timeSlots, closedWeekday
 
       <div className="flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="inline-flex items-center gap-2 text-sm text-ink-soft">
-          <CalendarClock className="size-5 text-brand-accent" aria-hidden />
+          <CalendarClock className="size-5 text-link" aria-hidden />
           {service && date && slot ? `${service.name} · ${date} · ${slot} น.` : "เลือกบริการ วัน และเวลาให้ครบ"}
         </p>
         <Button

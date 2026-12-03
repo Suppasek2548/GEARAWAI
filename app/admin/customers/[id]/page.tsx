@@ -25,7 +25,7 @@ export default function CustomerPage({ params }: PageProps<"/admin/customers/[id
     <AdminShell>
       <Link
         href="/admin/customers"
-        className="inline-flex items-center gap-1 text-sm text-brand-accent hover:underline"
+        className="inline-flex items-center gap-1 text-sm text-link hover:underline"
       >
         <ArrowLeft className="size-4" aria-hidden /> Customers
       </Link>

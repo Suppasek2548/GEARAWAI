@@ -34,7 +34,7 @@ export function ProductCard({ product, priority = false }: { product: CatalogPro
       <div className="mt-3 flex flex-1 flex-col gap-1">
         <p className="text-xs font-semibold tracking-wider text-ink-muted uppercase">{product.brandName}</p>
         <h3 className="line-clamp-2 min-h-[2.75rem] leading-snug font-semibold">
-          <Link href={href} className="after:absolute after:inset-0 hover:text-brand-accent">
+          <Link href={href} className="after:absolute after:inset-0 hover:text-link">
             {product.name}
           </Link>
         </h3>

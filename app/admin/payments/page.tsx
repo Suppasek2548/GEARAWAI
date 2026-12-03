@@ -72,7 +72,7 @@ async function PaymentsTable({
               className={cn(
                 "rounded-full border px-3 py-1.5 text-sm",
                 active
-                  ? "border-brand-lime bg-brand-lime text-canvas"
+                  ? "border-brand-lime bg-brand-lime text-on-highlight"
                   : "border-line hover:border-brand-accent",
               )}
             >
@@ -86,7 +86,7 @@ async function PaymentsTable({
         <p className="rounded-btn border border-line bg-surface p-3 text-sm text-ink-soft">
           มีคำสั่งซื้อที่ลูกค้ายังไม่แจ้งชำระ <strong className="text-ink">{awaiting}</strong> รายการ —
           จะยังไม่แสดงในหน้านี้จนกว่าลูกค้ากด &quot;ยืนยันการแจ้งชำระ&quot; ·{" "}
-          <Link href="/admin/orders?status=pending_payment" className="text-brand-accent hover:underline">
+          <Link href="/admin/orders?status=pending_payment" className="text-link hover:underline">
             ดูที่ Orders → รอชำระเงิน
           </Link>
         </p>
@@ -106,7 +106,7 @@ async function PaymentsTable({
                 <div className="min-w-0 flex-1 text-sm">
                   <Link
                     href={`/admin/orders/${p.orders?.id}`}
-                    className="font-mono font-semibold text-brand-accent hover:underline"
+                    className="font-mono font-semibold text-link hover:underline"
                   >
                     {p.orders?.order_number}
                   </Link>
@@ -131,7 +131,7 @@ async function PaymentsTable({
                       href={slips[i]!}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-brand-accent hover:underline"
+                      className="text-sm text-link hover:underline"
                     >
                       ดูสลิป
                     </a>

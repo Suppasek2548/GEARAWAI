@@ -62,11 +62,8 @@ async function ContactInfo() {
       <ul className="flex flex-col gap-4">
         {c.phone && telHref && (
           <li>
-            <a href={telHref} className="inline-flex items-center gap-3 text-ink hover:text-brand-accent">
-              <Phone
-                className="size-8 shrink-0 rounded-btn bg-elevated p-1.5 text-brand-accent"
-                aria-hidden
-              />
+            <a href={telHref} className="inline-flex items-center gap-3 text-ink hover:text-link">
+              <Phone className="size-8 shrink-0 rounded-btn bg-elevated p-1.5 text-link" aria-hidden />
               {c.phone}
             </a>
           </li>
@@ -75,16 +72,16 @@ async function ContactInfo() {
           <li>
             <a
               href={`mailto:${c.email}`}
-              className="inline-flex items-center gap-3 break-all text-ink hover:text-brand-accent"
+              className="inline-flex items-center gap-3 break-all text-ink hover:text-link"
             >
-              <Mail className="size-8 shrink-0 rounded-btn bg-elevated p-1.5 text-brand-accent" aria-hidden />
+              <Mail className="size-8 shrink-0 rounded-btn bg-elevated p-1.5 text-link" aria-hidden />
               {c.email}
             </a>
           </li>
         )}
         {c.address && (
           <li className="inline-flex items-start gap-3 text-ink-soft">
-            <MapPin className="size-8 shrink-0 rounded-btn bg-elevated p-1.5 text-brand-accent" aria-hidden />
+            <MapPin className="size-8 shrink-0 rounded-btn bg-elevated p-1.5 text-link" aria-hidden />
             {c.address}
           </li>
         )}

@@ -6,11 +6,12 @@ import { cn } from "@/lib/utils/cn";
 type Variant = "primary" | "secondary" | "outline" | "ghost" | "danger";
 type Size = "sm" | "md" | "lg" | "icon";
 
-// UI §1.6 — primary = Lime with dark text (never white on lime, contrast §1.1)
+// UI §1.6 — primary = Lime with dark text (never white on lime, contrast §1.1).
+// D-28: the action tokens keep exactly that in Dark; Light uses brand purple #1F06AC (hover #0F42C0) + white text.
 const variants: Record<Variant, string> = {
   primary:
-    "bg-brand-lime text-canvas font-semibold hover:brightness-95 hover:shadow-[0_0_16px_rgb(227_239_79/0.35)]",
-  secondary: "bg-brand-secondary text-ink font-semibold hover:bg-brand-secondary/85",
+    "bg-action text-on-action font-semibold hover:bg-action-hover hover:brightness-95 hover:shadow-[var(--shadow-action-hover)]",
+  secondary: "bg-brand-secondary text-on-primary font-semibold hover:bg-brand-secondary/85",
   outline: "border border-brand-accent text-ink hover:bg-brand-accent/10 hover:shadow-glow",
   ghost: "text-ink-soft hover:bg-elevated hover:text-ink",
   danger: "bg-danger text-canvas font-semibold hover:brightness-95",

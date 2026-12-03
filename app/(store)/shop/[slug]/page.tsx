@@ -90,7 +90,7 @@ async function ProductDetail({ params }: { params: PageProps<"/shop/[slug]">["pa
 
           {approxPoints > 0 && (
             <p className="flex items-center gap-2 rounded-btn border border-line bg-surface px-4 py-3 text-sm text-ink-soft">
-              <Gift className="size-5 shrink-0 text-brand-lime" aria-hidden />
+              <Gift className="size-5 shrink-0 text-highlight" aria-hidden />
               ได้ประมาณ ~{approxPoints.toLocaleString("th-TH")} คะแนน เมื่อคำสั่งซื้อสำเร็จ
             </p>
           )}

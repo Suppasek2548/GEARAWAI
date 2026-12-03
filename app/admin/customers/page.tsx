@@ -103,10 +103,7 @@ async function List({ searchParams }: { searchParams: PageProps<"/admin/customer
             return (
               <tr key={m.id} className="border-t border-line">
                 <td className={td}>
-                  <Link
-                    href={`/admin/customers/${m.id}`}
-                    className="flex items-center gap-3 hover:text-brand-accent"
-                  >
+                  <Link href={`/admin/customers/${m.id}`} className="flex items-center gap-3 hover:text-link">
                     <MemberAvatar name={m.full_name} url={m.avatar_url} size={36} />
                     <span>
                       <span className="font-semibold">{m.full_name}</span>

@@ -37,7 +37,7 @@ export default function AboutPage() {
         <Gallery />
       </Suspense>
       <section className="container-page py-12 md:py-16">
-        <div className="flex flex-col items-center gap-4 rounded-card bg-brand-gradient p-8 text-center md:p-12">
+        <div className="flex flex-col items-center gap-4 rounded-card bg-brand-gradient p-8 text-center scheme-dark md:p-12">
           <h2 className="font-display text-2xl font-bold md:text-3xl">Ready to Level Up Your Gear?</h2>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <ButtonLink href="/shop" size="lg">
@@ -61,7 +61,7 @@ async function HistoryAndHighlights() {
     <>
       <section className="container-page grid items-center gap-8 py-12 md:py-16 lg:grid-cols-2">
         {/* Store history image 1200×800 (Settings → About, D-21) — brand panel when none is set */}
-        <div className="relative flex aspect-[3/2] items-center justify-center overflow-hidden rounded-card border border-line bg-brand-gradient">
+        <div className="relative flex aspect-[3/2] items-center justify-center overflow-hidden rounded-card border border-line bg-brand-gradient scheme-dark">
           {about_content.history_image_url ? (
             <Image
               src={about_content.history_image_url}
@@ -88,7 +88,7 @@ async function HistoryAndHighlights() {
               const Icon = ICONS[i % ICONS.length];
               return (
                 <li key={h} className="flex flex-col gap-3 rounded-card border border-line bg-surface p-5">
-                  <Icon className="size-8 text-brand-lime" aria-hidden />
+                  <Icon className="size-8 text-highlight" aria-hidden />
                   <p className="text-ink-soft">{h}</p>
                 </li>
               );
@@ -113,7 +113,7 @@ async function Team() {
               key={m.id}
               className="flex flex-col items-center gap-3 rounded-card border border-line bg-surface p-6 text-center"
             >
-              <div className="relative flex size-28 items-center justify-center overflow-hidden rounded-full bg-brand-gradient">
+              <div className="relative flex size-28 items-center justify-center overflow-hidden rounded-full bg-brand-gradient scheme-dark">
                 {m.imageUrl ? (
                   <Image src={m.imageUrl} alt={m.fullName} fill sizes="112px" className="object-cover" />
                 ) : (
@@ -131,7 +131,7 @@ async function Team() {
               </div>
               <div>
                 <h3 className="font-display text-lg font-semibold">{m.fullName}</h3>
-                <p className="text-sm font-semibold text-brand-accent">{m.position}</p>
+                <p className="text-sm font-semibold text-link">{m.position}</p>
               </div>
               {m.description && <p className="text-sm text-ink-soft">{m.description}</p>}
               {m.isDemo && <Badge tone="neutral">ข้อมูลตัวอย่าง</Badge>}

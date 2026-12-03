@@ -40,7 +40,7 @@ async function OrdersTable({ searchParams }: { searchParams: PageProps<"/admin/o
             className={cn(
               "rounded-full border px-3 py-1.5 text-sm",
               s === status
-                ? "border-brand-lime bg-brand-lime text-canvas"
+                ? "border-brand-lime bg-brand-lime text-on-highlight"
                 : "border-line hover:border-brand-accent",
             )}
           >
@@ -76,7 +76,7 @@ async function OrdersTable({ searchParams }: { searchParams: PageProps<"/admin/o
                     <td className="p-3">
                       <Link
                         href={`/admin/orders/${o.id}`}
-                        className="font-mono font-semibold text-brand-accent hover:underline"
+                        className="font-mono font-semibold text-link hover:underline"
                       >
                         {o.order_number}
                       </Link>

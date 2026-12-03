@@ -5,8 +5,8 @@ import { ButtonLink } from "@/components/ui/button";
 export function NotFoundView() {
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-4 px-4 py-24 text-center">
-      <SearchX className="size-16 text-brand-accent" aria-hidden strokeWidth={1.5} />
-      <p className="font-display text-sm font-semibold tracking-[0.3em] text-brand-accent">ERROR 404</p>
+      <SearchX className="size-16 text-link" aria-hidden strokeWidth={1.5} />
+      <p className="font-display text-sm font-semibold tracking-[0.3em] text-link">ERROR 404</p>
       <h1 className="font-display text-3xl font-bold">ไม่พบหน้าที่คุณต้องการ</h1>
       <div className="mt-2 flex flex-col gap-3 sm:flex-row">
         <ButtonLink href="/" size="lg">

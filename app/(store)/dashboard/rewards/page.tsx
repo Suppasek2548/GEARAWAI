@@ -42,7 +42,7 @@ async function RewardsContent({
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="inline-flex items-center gap-2 rounded-full border border-brand-lime/40 bg-brand-lime/10 px-4 py-2 font-semibold text-brand-lime">
+        <p className="inline-flex items-center gap-2 rounded-full border border-highlight/40 bg-highlight/10 px-4 py-2 font-semibold text-highlight">
           <Coins className="size-5" aria-hidden /> คะแนนคงเหลือ {user.pointsBalance.toLocaleString("th-TH")}
         </p>
         <nav aria-label="แท็บ" className="flex gap-1 rounded-btn border border-line p-1">
@@ -58,7 +58,9 @@ async function RewardsContent({
               aria-current={tab === key ? "page" : undefined}
               className={cn(
                 "inline-flex h-9 items-center gap-2 rounded-btn px-3 text-sm",
-                tab === key ? "bg-brand-primary font-semibold" : "text-ink-soft hover:text-ink",
+                tab === key
+                  ? "bg-brand-primary font-semibold text-on-primary"
+                  : "text-ink-soft hover:text-ink",
               )}
             >
               <Icon className="size-4" aria-hidden /> {label}
@@ -88,7 +90,7 @@ async function RewardsContent({
                 key={h.id}
                 className="flex flex-wrap items-center gap-3 rounded-card border border-line bg-surface p-4"
               >
-                <Gift className="size-6 text-brand-accent" aria-hidden />
+                <Gift className="size-6 text-link" aria-hidden />
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold">{h.reward_name}</p>
                   <p className="text-xs text-ink-muted">{formatThaiDateTime(h.created_at)}</p>

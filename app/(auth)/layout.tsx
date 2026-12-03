@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ArrowLeft, Cake, Coins, Gift } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 /** Login / Register split layout (UI §10.1, §10.4): brand panel left on ≥1024px, form centered otherwise. */
 export default function AuthLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="grid min-h-dvh lg:grid-cols-2">
-      <aside className="relative hidden overflow-hidden bg-brand-gradient lg:flex lg:flex-col lg:justify-between lg:p-12">
+      <aside className="relative hidden overflow-hidden bg-brand-gradient scheme-dark lg:flex lg:flex-col lg:justify-between lg:p-12">
         {/* Gaming-gear photo (2:3), cover + centred. A CSS background so phones — where this panel is
             display:none — never download it; the brand gradient stays underneath as a fallback. */}
         <div
@@ -31,13 +32,13 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
           </h2>
           <ul className="flex flex-col gap-3 text-ink-soft">
             <li className="flex items-center gap-3">
-              <Coins className="size-5 text-brand-lime" aria-hidden /> สะสมคะแนนทุกคำสั่งซื้อ
+              <Coins className="size-5 text-highlight" aria-hidden /> สะสมคะแนนทุกคำสั่งซื้อ
             </li>
             <li className="flex items-center gap-3">
-              <Gift className="size-5 text-brand-lime" aria-hidden /> แลกของรางวัลด้วยคะแนน
+              <Gift className="size-5 text-highlight" aria-hidden /> แลกของรางวัลด้วยคะแนน
             </li>
             <li className="flex items-center gap-3">
-              <Cake className="size-5 text-brand-lime" aria-hidden /> สิทธิพิเศษวันเกิด
+              <Cake className="size-5 text-highlight" aria-hidden /> สิทธิพิเศษวันเกิด
             </li>
           </ul>
         </div>
@@ -50,7 +51,10 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
           <Link href="/" className="inline-flex items-center gap-2 text-sm text-ink-soft hover:text-ink">
             <ArrowLeft className="size-4" aria-hidden /> กลับหน้าร้าน
           </Link>
-          <Logo className="lg:hidden" />
+          <div className="flex items-center gap-2">
+            <Logo className="lg:hidden" />
+            <ThemeToggle />
+          </div>
         </div>
         <main id="main" className="flex flex-1 items-center justify-center px-4 pb-12">
           {children}

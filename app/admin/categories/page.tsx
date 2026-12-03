@@ -61,7 +61,7 @@ async function List() {
         {(cats ?? []).map((c) => (
           <tr key={c.id} className="border-t border-line">
             <td className={td}>
-              <div className="relative flex size-12 items-center justify-center overflow-hidden rounded-btn bg-brand-gradient">
+              <div className="relative flex size-12 items-center justify-center overflow-hidden rounded-btn bg-brand-gradient scheme-dark">
                 {c.image_url ? (
                   <Image src={c.image_url} alt="" fill sizes="48px" className="object-cover" />
                 ) : (
@@ -70,7 +70,7 @@ async function List() {
               </div>
             </td>
             <td className={`${td} font-semibold`}>
-              <Link href={`/admin/categories/${c.id}`} className="hover:text-brand-accent">
+              <Link href={`/admin/categories/${c.id}`} className="hover:text-link">
                 {c.name}
               </Link>
               {c.is_demo && <Badge className="ml-2">Demo</Badge>}

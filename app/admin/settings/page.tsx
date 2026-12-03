@@ -127,7 +127,7 @@ async function Content({ searchParams }: { searchParams: PageProps<"/admin/setti
           <TeamTable supabase={supabase} />
           <p className="text-sm text-ink-soft">
             Store Gallery: อัปโหลดภาพหมวด <strong>gallery</strong> ที่{" "}
-            <Link href="/admin/images?category=gallery" className="text-brand-accent hover:underline">
+            <Link href="/admin/images?category=gallery" className="text-link hover:underline">
               Images
             </Link>{" "}
             — ภาพจะแสดงในหน้า About อัตโนมัติ

@@ -40,10 +40,10 @@ async function Reminder() {
               <span className="text-ink-muted"> · {formatThaiDateTime(o.created_at)}</span>
             </span>
             <span className="flex items-center gap-3">
-              <span className="font-semibold text-brand-lime">{formatTHB(Number(o.total_amount))}</span>
+              <span className="font-semibold text-highlight">{formatTHB(Number(o.total_amount))}</span>
               <Link
                 href={`/checkout/payment/${o.order_number}`}
-                className="rounded-btn bg-brand-lime px-3 py-1 text-sm font-semibold text-canvas hover:brightness-95"
+                className="rounded-btn bg-brand-lime px-3 py-1 text-sm font-semibold text-on-highlight hover:brightness-95"
               >
                 ชำระเงิน
               </Link>
@@ -51,7 +51,7 @@ async function Reminder() {
           </li>
         ))}
       </ul>
-      <Link href="/dashboard/orders" className="self-start text-sm text-brand-accent hover:underline">
+      <Link href="/dashboard/orders" className="self-start text-sm text-link hover:underline">
         {orders.length > shown.length ? `ดูทั้งหมด ${orders.length} รายการ` : "ดูคำสั่งซื้อทั้งหมด"} →
       </Link>
     </section>

@@ -31,11 +31,11 @@ export function AddressCard({ address }: { address: MemberAddress }) {
       <div className="flex min-w-0 flex-col gap-1.5">
         <p className="font-semibold text-ink">{address.full_name}</p>
         <p className="flex items-center gap-2 text-sm text-ink-soft">
-          <Phone className="size-4 shrink-0 text-brand-accent" aria-hidden />
+          <Phone className="size-4 shrink-0 text-link" aria-hidden />
           {address.phone}
         </p>
         <p className="flex items-start gap-2 text-sm text-ink-soft">
-          <MapPin className="mt-0.5 size-4 shrink-0 text-brand-accent" aria-hidden />
+          <MapPin className="mt-0.5 size-4 shrink-0 text-link" aria-hidden />
           <span className="whitespace-pre-line">{formatAddressLines(address).join("\n")}</span>
         </p>
       </div>

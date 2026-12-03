@@ -12,11 +12,9 @@ export function Logo({ className, href = "/" }: { className?: string; href?: str
       className={cn("group inline-flex flex-col leading-none", className)}
     >
       <span className="font-display text-2xl font-bold tracking-[0.08em] text-ink">
-        GEAR<span className="text-brand-lime">AWAI</span>
+        GEAR<span className="text-highlight">AWAI</span>
       </span>
-      <span className="mt-1 text-[10px] font-semibold tracking-[0.3em] text-brand-accent">
-        LEVEL UP YOUR GEAR
-      </span>
+      <span className="mt-1 text-[10px] font-semibold tracking-[0.3em] text-link">LEVEL UP YOUR GEAR</span>
     </Link>
   );
 }

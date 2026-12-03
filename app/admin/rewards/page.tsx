@@ -74,7 +74,7 @@ async function RewardList({ supabase }: { supabase: Sb }) {
         {(data ?? []).map((r) => (
           <tr key={r.id} className="border-t border-line">
             <td className={`${td} font-semibold`}>
-              <Link href={`/admin/rewards/${r.id}`} className="hover:text-brand-accent">
+              <Link href={`/admin/rewards/${r.id}`} className="hover:text-link">
                 {r.name}
               </Link>
               {r.is_demo && <Badge className="ml-2">Demo</Badge>}

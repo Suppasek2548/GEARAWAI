@@ -44,7 +44,7 @@ export function ProductTabs({
               "relative h-12 flex-1 cursor-pointer px-4 font-display font-semibold sm:flex-none",
               active === t.id ? "text-ink" : "text-ink-muted hover:text-ink",
               active === t.id &&
-                "after:absolute after:inset-x-4 after:bottom-0 after:h-0.5 after:bg-brand-lime",
+                "after:absolute after:inset-x-4 after:bottom-0 after:h-0.5 after:bg-highlight",
             )}
           >
             {t.label}

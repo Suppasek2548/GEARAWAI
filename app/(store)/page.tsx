@@ -79,7 +79,10 @@ function Hero({ info = DEFAULT_INFO, banner }: { info?: StoreInfo; banner?: Hero
     // With a hero image: show it at full colour on the plain canvas (no brand-gradient wash).
     // Without one: brand gradient + soft lime glow, as before.
     <section
-      className={cn("relative overflow-hidden", banner?.desktop_url ? "bg-canvas" : "bg-brand-gradient")}
+      className={cn(
+        "relative overflow-hidden scheme-dark",
+        banner?.desktop_url ? "bg-canvas" : "bg-brand-gradient",
+      )}
     >
       {banner?.desktop_url ? (
         <>
@@ -102,7 +105,7 @@ function Hero({ info = DEFAULT_INFO, banner }: { info?: StoreInfo; banner?: Hero
         />
       )}
       <div className="relative container-page flex min-h-[520px] flex-col items-center justify-center gap-6 py-20 text-center md:items-start md:text-left lg:min-h-[560px] desk:min-h-[700px]">
-        <p className="text-sm font-semibold tracking-[0.3em] text-brand-lime">{info.name}</p>
+        <p className="text-sm font-semibold tracking-[0.3em] text-highlight">{info.name}</p>
         <h1 className="font-display text-4xl leading-tight font-bold tracking-[0.04em] uppercase md:text-5xl desk:text-6xl">
           {info.slogan}
         </h1>
@@ -133,7 +136,7 @@ function StoreInfoStrip() {
           { icon: Wrench, text: "บริการประกอบและตรวจเช็กอุปกรณ์" },
         ].map(({ icon: Icon, text }) => (
           <li key={text} className="flex items-center gap-3 text-sm text-ink-soft">
-            <Icon className="size-6 shrink-0 text-brand-accent" aria-hidden />
+            <Icon className="size-6 shrink-0 text-link" aria-hidden />
             {text}
           </li>
         ))}
@@ -161,7 +164,7 @@ function Section({
         <h2 className="font-display text-2xl font-bold md:text-3xl">{title}</h2>
         <Link
           href={href}
-          className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-brand-accent hover:underline"
+          className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-link hover:underline"
         >
           <span className="hidden sm:inline">{linkLabel}</span>
           <span className="sm:hidden">View all</span>
@@ -209,7 +212,7 @@ async function HomePromotions() {
           <h2 className="font-display text-2xl font-bold md:text-3xl">Promotions</h2>
           <Link
             href="/deals"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-brand-accent hover:underline"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-link hover:underline"
           >
             ดูดีลทั้งหมด <ArrowRight className="size-4" aria-hidden />
           </Link>
@@ -243,8 +246,8 @@ async function WhyChoose() {
               key={h}
               className="flex flex-col items-center gap-3 rounded-card border border-line bg-surface p-6 text-center"
             >
-              <span className="flex size-14 items-center justify-center rounded-full bg-brand-primary">
-                <Icon className="size-7 text-brand-lime" aria-hidden />
+              <span className="flex size-14 items-center justify-center rounded-full bg-brand-primary scheme-dark">
+                <Icon className="size-7 text-highlight" aria-hidden />
               </span>
               <p className="text-ink-soft">{h}</p>
             </li>
@@ -260,7 +263,7 @@ async function RegisterCta() {
   if (user) return null; // hidden after login (UI §4.2)
   return (
     <section className="container-page pb-16">
-      <div className="flex flex-col items-center gap-4 rounded-card bg-brand-gradient p-8 text-center md:flex-row md:justify-between md:p-10 md:text-left">
+      <div className="flex flex-col items-center gap-4 rounded-card bg-brand-gradient p-8 text-center scheme-dark md:flex-row md:justify-between md:p-10 md:text-left">
         <div>
           <h2 className="font-display text-2xl font-bold">สมัครสมาชิกเพื่อสะสมคะแนน</h2>
           <p className="text-ink-soft">รับคะแนนทุกคำสั่งซื้อ แลกของรางวัล และรับสิทธิพิเศษวันเกิด</p>

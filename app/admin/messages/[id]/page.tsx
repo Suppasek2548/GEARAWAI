@@ -25,7 +25,7 @@ export default function MessagePage({ params }: PageProps<"/admin/messages/[id]"
     <AdminShell>
       <Link
         href="/admin/messages"
-        className="inline-flex items-center gap-1 text-sm text-brand-accent hover:underline"
+        className="inline-flex items-center gap-1 text-sm text-link hover:underline"
       >
         <ArrowLeft className="size-4" aria-hidden /> Contact Messages
       </Link>

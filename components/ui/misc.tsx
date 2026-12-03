@@ -11,11 +11,11 @@ export function Card({ className, ...props }: ComponentProps<"div">) {
 /* ---------------- Badge (UI §1.6 — always text, never color alone §16.5) ---------------- */
 type BadgeTone = "sale" | "success" | "warning" | "danger" | "info" | "neutral";
 const tones: Record<BadgeTone, string> = {
-  sale: "bg-brand-lime text-canvas",
+  sale: "bg-brand-lime text-on-highlight",
   success: "bg-success/15 text-success border border-success/40",
   warning: "bg-warning/15 text-warning border border-warning/40",
   danger: "bg-danger/15 text-danger border border-danger/40",
-  info: "bg-brand-accent/15 text-brand-accent border border-brand-accent/40",
+  info: "bg-brand-accent/15 text-link border border-brand-accent/40",
   neutral: "bg-elevated text-ink-soft border border-line",
 };
 
@@ -57,7 +57,7 @@ export function EmptyState({
 }) {
   return (
     <div className={cn("flex flex-col items-center gap-3 px-4 py-16 text-center", className)}>
-      <Icon className="size-16 text-brand-accent" aria-hidden strokeWidth={1.5} />
+      <Icon className="size-16 text-link" aria-hidden strokeWidth={1.5} />
       <h2 className="font-display text-xl font-semibold">{title}</h2>
       {description && <p className="max-w-md text-ink-soft">{description}</p>}
       {action && <div className="mt-2">{action}</div>}
@@ -98,7 +98,7 @@ export function StatCard({
     >
       <div className="flex items-center justify-between gap-2 text-sm text-ink-soft">
         <span>{label}</span>
-        {Icon && <Icon className="size-5 text-brand-accent" aria-hidden />}
+        {Icon && <Icon className="size-5 text-link" aria-hidden />}
       </div>
       <div className="font-display text-2xl font-bold">{value}</div>
     </div>

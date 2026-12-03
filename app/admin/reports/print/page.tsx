@@ -52,7 +52,7 @@ async function PrintSheet({
         </Link>
         <Link
           href={`/admin/reports?${rangeQuery(range, { tab: tabs[0] })}`}
-          className="text-sm text-brand-accent hover:underline"
+          className="text-sm text-link hover:underline"
         >
           กลับไปหน้ารายงาน
         </Link>

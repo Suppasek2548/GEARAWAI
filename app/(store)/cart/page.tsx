@@ -69,10 +69,7 @@ async function CartContent() {
             ))}
           </ul>
           <div className="border-t border-line py-4">
-            <Link
-              href="/shop"
-              className="inline-flex items-center gap-2 text-sm text-brand-accent hover:underline"
-            >
+            <Link href="/shop" className="inline-flex items-center gap-2 text-sm text-link hover:underline">
               <ArrowLeft className="size-4" aria-hidden /> Continue Shopping
             </Link>
           </div>
@@ -94,7 +91,7 @@ async function CartContent() {
             </div>
             <div className="mt-2 flex justify-between border-t border-line pt-3 text-base font-bold">
               <dt>Total</dt>
-              <dd className="font-display text-brand-lime">{formatTHB(subtotal + shipping)}</dd>
+              <dd className="font-display text-highlight">{formatTHB(subtotal + shipping)}</dd>
             </div>
           </dl>
           {toFree > 0 && <p className="text-xs text-ink-soft">ซื้อเพิ่มอีก {formatTHB(toFree)} เพื่อรับสิทธิ์ส่งฟรี</p>}
@@ -115,7 +112,7 @@ async function CartContent() {
       <StickyCheckoutBar targetId="cart-summary-checkout">
         <div>
           <p className="text-xs text-ink-soft">Total</p>
-          <p className="font-display text-lg font-bold text-brand-lime">{formatTHB(subtotal + shipping)}</p>
+          <p className="font-display text-lg font-bold text-highlight">{formatTHB(subtotal + shipping)}</p>
         </div>
         <CheckoutButton disabled={blocked} compact />
       </StickyCheckoutBar>

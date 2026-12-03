@@ -116,7 +116,7 @@ async function PaymentContent({
           </div>
           <div className="flex justify-between border-t border-line pt-2 text-base font-bold">
             <dt>Total</dt>
-            <dd className="text-brand-lime">{formatTHB(order.total_amount)}</dd>
+            <dd className="text-highlight">{formatTHB(order.total_amount)}</dd>
           </div>
         </dl>
       </aside>

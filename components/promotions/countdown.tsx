@@ -20,7 +20,7 @@ export function Countdown({ endAt }: { endAt: string }) {
   const hours = Math.floor((ms % 86_400_000) / 3_600_000);
   const mins = Math.floor((ms % 3_600_000) / 60_000);
   return (
-    <span className="font-semibold text-brand-lime">
+    <span className="font-semibold text-highlight">
       · เหลือ {days > 0 ? `${days} วัน ` : ""}
       {hours} ชม. {mins} นาที
     </span>

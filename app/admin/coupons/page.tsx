@@ -76,10 +76,7 @@ async function Coupons({ supabase }: { supabase: Sb }) {
         {(data ?? []).map((c) => (
           <tr key={c.id} className="border-t border-line">
             <td className={td}>
-              <Link
-                href={`/admin/coupons/${c.id}`}
-                className="font-mono font-semibold hover:text-brand-accent"
-              >
+              <Link href={`/admin/coupons/${c.id}`} className="font-mono font-semibold hover:text-link">
                 {c.code ?? "(แม่แบบวันเกิด)"}
               </Link>
               <span className="block text-xs text-ink-soft">{c.name}</span>

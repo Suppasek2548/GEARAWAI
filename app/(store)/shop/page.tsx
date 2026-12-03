@@ -168,7 +168,7 @@ function ActiveFilterChips({
             stock: null,
             page: 1,
           })}
-          className="text-sm text-brand-accent hover:underline"
+          className="text-sm text-link hover:underline"
         >
           ล้างทั้งหมด
         </Link>

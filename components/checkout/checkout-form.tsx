@@ -125,7 +125,7 @@ export function CheckoutForm({ lines, subtotal, shipping, profile }: Props) {
           <label className="flex cursor-pointer items-center gap-3 text-sm text-ink-soft">
             <input
               type="checkbox"
-              className="size-[18px] accent-brand-lime"
+              className="size-[18px] accent-highlight"
               checked={address === profile.address}
               onChange={(e) => setAddress(e.target.checked ? profile.address! : "")}
             />
@@ -230,7 +230,7 @@ export function CheckoutForm({ lines, subtotal, shipping, profile }: Props) {
           </div>
           <div className="mt-1 flex justify-between border-t border-line pt-3 text-base font-bold">
             <dt>Total</dt>
-            <dd className="font-display text-xl text-brand-lime">{formatTHB(total)}</dd>
+            <dd className="font-display text-xl text-highlight">{formatTHB(total)}</dd>
           </div>
         </dl>
         <p className="text-xs text-ink-muted">

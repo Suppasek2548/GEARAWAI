@@ -69,7 +69,7 @@ export function WishlistCard({ line }: { line: WishlistLine }) {
       <div className="mt-3 flex flex-1 flex-col gap-1">
         <Link
           href={`/shop/${line.slug}`}
-          className="line-clamp-2 min-h-[2.75rem] font-semibold hover:text-brand-accent"
+          className="line-clamp-2 min-h-[2.75rem] font-semibold hover:text-link"
         >
           {line.name}
         </Link>

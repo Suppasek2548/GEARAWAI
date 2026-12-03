@@ -41,11 +41,100 @@
 
   /* Effects */
   --shadow-glow: 0 0 0 1px #5882e8, 0 0 16px rgb(88 130 232 / 0.35);
+
+  /*
+   * Semantic roles (D-28). Their DARK values are exactly the literal colors the UI used before Light Mode,
+   * so Dark Mode renders the same; only [data-theme="light"] below gives them new values.
+   */
+  --color-highlight: #e3ef4f; /* emphasis text: prices, points, "AWAI" (was text-brand-lime) */
+  --color-on-highlight: #0a0b1e; /* text on a lime background (was text-canvas) */
+  --color-on-primary: #ffffff; /* text on brand-primary / brand-secondary backgrounds */
+  --color-action: #e3ef4f; /* primary button background */
+  --color-action-hover: #e3ef4f;
+  --color-on-action: #0a0b1e;
+  --color-focus: #e3ef4f; /* focus ring / focused input border */
+  --color-link: #5882e8; /* accent-coloured text, links and icons (was text-link) */
+  --shadow-action-hover: 0 0 16px rgb(227 239 79 / 0.35);
+}
+
+/*
+ * Dark token values, re-declared for .scheme-dark: areas drawn over photos or the brand gradient (hero, page
+ * banner, promotion cards, login panel, gradient cards, avatars) keep their dark look in every theme, so
+ * banners and images are never recoloured by the theme.
+ */
+@utility scheme-dark {
+  color-scheme: dark;
+  --color-canvas: #0a0b1e;
+  --color-surface: #12143a;
+  --color-elevated: #1a1d4d;
+  --color-line: #2a2f6b;
+  --color-ink: #ffffff;
+  --color-ink-soft: #c9cde8;
+  --color-ink-muted: #8b93c9;
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --color-highlight: #e3ef4f;
+  --color-action: #e3ef4f;
+  --color-action-hover: #e3ef4f;
+  --color-on-action: #0a0b1e;
+  --color-focus: #e3ef4f;
+  --color-link: #5882e8;
+  --shadow-glow: 0 0 0 1px #5882e8, 0 0 16px rgb(88 130 232 / 0.35);
+  --shadow-action-hover: 0 0 16px rgb(227 239 79 / 0.35);
 }
 
 @layer base {
   html {
     color-scheme: dark;
+  }
+
+  /*
+   * Premium Minimal Light Mode (D-28) — only when the user picked Light (or System + a light OS).
+   * Dark stays the default: no data-theme / data-theme="dark" uses the @theme values above.
+   */
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --color-canvas: #f5f5f5;
+    --color-surface: #ffffff;
+    --color-elevated: #e5e5e5;
+    --color-line: #d4d4d8;
+    --color-ink: #27272a;
+    --color-ink-soft: #52525b;
+    --color-ink-muted: #6f6f78; /* palette #71717a, one step darker so small text passes AA (4.5:1) on #f5f5f5 */
+    --color-success: #166534; /* status text stays ≥ 4.5:1 on #e5e5e5 and on its own 15% tint */
+    --color-warning: #92400e;
+    --color-danger: #b91c1c;
+    --color-highlight: #1f06ac;
+    --color-action: #1f06ac;
+    --color-action-hover: #0f42c0;
+    --color-on-action: #ffffff;
+    --color-focus: #1f06ac;
+    --color-link: #0f42c0; /* #5882e8 is only 3.3:1 as text on #f5f5f5 */
+    --shadow-glow: 0 0 0 1px #5882e8, 0 6px 18px rgb(31 6 172 / 0.16);
+    --shadow-action-hover: 0 6px 16px rgb(31 6 172 / 0.25);
+  }
+
+  /* Light: white cards lift off the grey canvas with a soft shadow (utilities such as shadow-2xl still win) */
+  :root[data-theme="light"] .rounded-card.bg-surface {
+    box-shadow:
+      0 1px 2px rgb(24 24 27 / 0.04),
+      0 4px 12px rgb(24 24 27 / 0.05);
+  }
+
+  /* Theme button icon follows <html data-theme-pref> (set before first paint), not React state */
+  [data-theme-icon] {
+    display: none;
+  }
+  :root:not([data-theme-pref="light"], [data-theme-pref="system"]) [data-theme-icon="dark"],
+  :root[data-theme-pref="light"] [data-theme-icon="light"],
+  :root[data-theme-pref="system"] [data-theme-icon="system"] {
+    display: block;
+  }
+
+  /* inside a dark-scoped area the text colour must follow the scope, not the page */
+  .scheme-dark {
+    color: var(--color-ink);
   }
 
   body {
@@ -55,9 +144,9 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Visible lime focus ring everywhere (UI §16.2) */
+  /* Visible focus ring everywhere (UI §16.2) — lime in Dark, brand purple in Light (D-28) */
   :focus-visible {
-    outline: 2px solid var(--color-brand-lime);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
 

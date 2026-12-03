@@ -20,10 +20,7 @@ const METHOD = { promptpay_demo: "PromptPay (Demo)", bank_transfer_demo: "โอ
 export default function AdminOrderPage({ params }: PageProps<"/admin/orders/[id]">) {
   return (
     <div className="flex flex-col gap-4 p-4 md:p-6">
-      <Link
-        href="/admin/orders"
-        className="inline-flex items-center gap-1 text-sm text-brand-accent hover:underline"
-      >
+      <Link href="/admin/orders" className="inline-flex items-center gap-1 text-sm text-link hover:underline">
         <ArrowLeft className="size-4" aria-hidden /> Orders
       </Link>
       <Suspense fallback={<Skeleton className="h-96" />}>
@@ -99,7 +96,7 @@ async function OrderDetail({ params }: { params: PageProps<"/admin/orders/[id]">
             </div>
             <div className="flex justify-between text-base font-bold">
               <dt>Total</dt>
-              <dd className="text-brand-lime">{formatTHB(order.total_amount)}</dd>
+              <dd className="text-highlight">{formatTHB(order.total_amount)}</dd>
             </div>
           </dl>
         </section>
@@ -142,7 +139,7 @@ async function OrderDetail({ params }: { params: PageProps<"/admin/orders/[id]">
                         href={slipUrls[i]!}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-brand-accent hover:underline"
+                        className="text-link hover:underline"
                       >
                         ดูสลิป (ลิงก์ชั่วคราว 10 นาที)
                       </a>

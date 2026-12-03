@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils/cn";
 import { Logo } from "./logo";
 import { MobileDrawer } from "./mobile-drawer";
 import { CATEGORY_LINKS, MAIN_NAV, type HeaderUser } from "./nav-items";
+import { ThemeToggle } from "./theme-toggle";
 import { LogoutButton } from "@/components/auth/logout-button";
 
 /** `user`: undefined = still loading, null = guest. */
@@ -68,6 +69,8 @@ export function HeaderBar({ user }: { user: HeaderUser | undefined }) {
           >
             <Search className="size-5" aria-hidden />
           </Link>
+          {/* D-28: Light / Dark / System — on the smallest phones it lives in the drawer instead */}
+          <ThemeToggle className="hidden sm:block" />
           <IconLink
             href="/wishlist"
             label="รายการโปรด"
@@ -131,7 +134,7 @@ function navLinkClass(active: boolean) {
   return cn(
     "relative inline-flex h-10 items-center px-2 xl:px-3 text-sm font-medium transition-colors",
     "after:absolute after:inset-x-2 xl:after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:transition-colors",
-    active ? "text-ink after:bg-brand-lime" : "text-ink-soft hover:text-ink after:bg-transparent",
+    active ? "text-ink after:bg-highlight" : "text-ink-soft hover:text-ink after:bg-transparent",
   );
 }
 
@@ -147,7 +150,7 @@ function SearchForm({ className }: { className?: string }) {
         name="q"
         type="search"
         placeholder="Search products, brands..."
-        className="h-11 w-full rounded-btn border border-line bg-surface pr-3 pl-10 text-sm text-ink placeholder:text-ink-muted focus-visible:border-brand-lime lg:w-44 xl:w-56 desk:w-[400px]"
+        className="h-11 w-full rounded-btn border border-line bg-surface pr-3 pl-10 text-sm text-ink placeholder:text-ink-muted focus-visible:border-focus lg:w-44 xl:w-56 desk:w-[400px]"
       />
     </form>
   );
@@ -178,7 +181,7 @@ function IconLink({
     >
       {children}
       {showCount && (
-        <span className="absolute top-1 right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand-lime px-1 text-[11px] font-bold text-canvas">
+        <span className="absolute top-1 right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand-lime px-1 text-[11px] font-bold text-on-highlight">
           {count > 99 ? "99+" : count}
         </span>
       )}
@@ -231,7 +234,7 @@ function CategoriesMenu({ active }: { active: boolean }) {
           <Link
             href="/categories"
             onClick={() => setOpen(false)}
-            className="col-span-2 mt-1 rounded-btn px-3 py-2 text-sm font-semibold text-brand-accent hover:bg-elevated"
+            className="col-span-2 mt-1 rounded-btn px-3 py-2 text-sm font-semibold text-link hover:bg-elevated"
           >
             ดูหมวดหมู่ทั้งหมด →
           </Link>

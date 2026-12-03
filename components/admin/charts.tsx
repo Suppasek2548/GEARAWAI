@@ -12,6 +12,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { useEffect, useState } from "react";
 import { formatTHB } from "@/lib/utils/format";
 
 /*
@@ -21,9 +22,30 @@ import { formatTHB } from "@/lib/utils/format";
  */
 export const SERIES = ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#9085e9"] as const;
 const OTHER = "#8b93c9";
-const SURFACE = "#12143a";
-const GRID = "#2a2f6b";
-const MUTED = "#8b93c9";
+// Dark values (unchanged); in Light Mode useChartColors() reads the live theme tokens instead (D-28)
+const DARK = { surface: "#12143a", grid: "#2a2f6b", muted: "#8b93c9" };
+
+/** Surface / grid / axis-text colours from the current theme tokens, updated when the theme changes. */
+function useChartColors() {
+  const [c, setC] = useState(DARK);
+  useEffect(() => {
+    const root = document.documentElement;
+    const read = () => {
+      const css = getComputedStyle(root);
+      const v = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
+      setC({
+        surface: v("--color-surface", DARK.surface),
+        grid: v("--color-line", DARK.grid),
+        muted: v("--color-ink-muted", DARK.muted),
+      });
+    };
+    read();
+    const observer = new MutationObserver(read);
+    observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => observer.disconnect();
+  }, []);
+  return c;
+}
 
 const thaiShort = (period: string, group: "day" | "month") =>
   new Intl.DateTimeFormat("th-TH", {
@@ -71,22 +93,23 @@ export function SalesChart({
   group: "day" | "month";
   height?: number;
 }) {
+  const c = useChartColors();
   if (!rows.some((r) => r.sales > 0)) return <Empty height={height} />;
   const data = rows.map((r) => ({ ...r, label: thaiShort(r.period, group) }));
   return (
     <div style={{ height }} role="img" aria-label="กราฟยอดขาย (ดูตัวเลขในตาราง)">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }} barCategoryGap={2}>
-          <CartesianGrid vertical={false} stroke={GRID} strokeDasharray="2 4" />
+          <CartesianGrid vertical={false} stroke={c.grid} strokeDasharray="2 4" />
           <XAxis
             dataKey="label"
-            tick={{ fill: MUTED, fontSize: 12 }}
+            tick={{ fill: c.muted, fontSize: 12 }}
             tickLine={false}
-            axisLine={{ stroke: GRID }}
+            axisLine={{ stroke: c.grid }}
             minTickGap={16}
           />
           <YAxis
-            tick={{ fill: MUTED, fontSize: 12 }}
+            tick={{ fill: c.muted, fontSize: 12 }}
             tickLine={false}
             axisLine={false}
             width={48}
@@ -136,6 +159,7 @@ export function categorySlices(rows: CatRow[]) {
 
 /** Top Categories donut with a legend that also carries the values (identity never color-alone). */
 export function CategoryDonut({ rows, size = 300 }: { rows: CatRow[]; size?: number }) {
+  const c = useChartColors();
   const { slices, total } = categorySlices(rows);
   if (!total) return <Empty height={size} />;
   return (
@@ -149,7 +173,7 @@ export function CategoryDonut({ rows, size = 300 }: { rows: CatRow[]; size?: num
               nameKey="name"
               innerRadius="58%"
               outerRadius="90%"
-              stroke={SURFACE}
+              stroke={c.surface}
               strokeWidth={2}
               isAnimationActive={false}
             >
@@ -196,6 +220,7 @@ export function StatusBars({
   rows: { label: string; order_count: number }[];
   height?: number;
 }) {
+  const c = useChartColors();
   if (!rows.some((r) => r.order_count > 0)) return <Empty height={height} text="ไม่มีคำสั่งซื้อในช่วงวันที่นี้" />;
   return (
     <div style={{ height }} role="img" aria-label="จำนวน Order ตามสถานะ (ดูตัวเลขในตาราง)">
@@ -206,19 +231,19 @@ export function StatusBars({
           margin={{ top: 4, right: 16, left: 8, bottom: 4 }}
           barCategoryGap={6}
         >
-          <CartesianGrid horizontal={false} stroke={GRID} strokeDasharray="2 4" />
+          <CartesianGrid horizontal={false} stroke={c.grid} strokeDasharray="2 4" />
           <XAxis
             type="number"
             allowDecimals={false}
-            tick={{ fill: MUTED, fontSize: 12 }}
+            tick={{ fill: c.muted, fontSize: 12 }}
             tickLine={false}
-            axisLine={{ stroke: GRID }}
+            axisLine={{ stroke: c.grid }}
           />
           <YAxis
             type="category"
             dataKey="label"
             width={150}
-            tick={{ fill: MUTED, fontSize: 12 }}
+            tick={{ fill: c.muted, fontSize: 12 }}
             tickLine={false}
             axisLine={false}
           />

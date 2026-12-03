@@ -150,7 +150,7 @@ export function PromotionProducts({
         </h2>
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <span
-            className="rounded-full bg-brand-lime/15 px-3 py-1 font-semibold text-brand-lime"
+            className="rounded-full bg-brand-lime/15 px-3 py-1 font-semibold text-highlight"
             aria-live="polite"
           >
             เลือกแล้ว {chosen.size} รายการ
@@ -281,14 +281,14 @@ export function PromotionProducts({
                 <label
                   className={cn(
                     "flex cursor-pointer items-center gap-3 rounded-btn border px-2 py-2 text-sm transition-colors",
-                    on ? "border-brand-lime/50 bg-brand-lime/5" : "border-transparent hover:bg-elevated",
+                    on ? "border-highlight/50 bg-highlight/5" : "border-transparent hover:bg-elevated",
                   )}
                 >
                   <input
                     type="checkbox"
                     checked={on}
                     onChange={() => toggle(p.id)}
-                    className="size-[18px] shrink-0 accent-brand-lime"
+                    className="size-[18px] shrink-0 accent-highlight"
                   />
                   <ProductImage
                     src={p.image}
@@ -309,7 +309,7 @@ export function PromotionProducts({
                       )}
                       {p.otherPromotions.length > 0 && (
                         <span
-                          className="rounded-full bg-brand-accent/15 px-2 text-xs text-brand-accent"
+                          className="rounded-full bg-brand-accent/15 px-2 text-xs text-link"
                           title={p.otherPromotions.join(", ")}
                         >
                           อยู่ในโปรอื่น: {p.otherPromotions.join(", ")}
@@ -325,7 +325,7 @@ export function PromotionProducts({
                   </span>
                   <span className="shrink-0 text-right text-xs sm:text-sm">
                     <span className="block text-ink-muted line-through">{formatTHB(p.price)}</span>
-                    <strong className="text-brand-lime">{formatTHB(after)}</strong>
+                    <strong className="text-highlight">{formatTHB(after)}</strong>
                   </span>
                 </label>
               </li>

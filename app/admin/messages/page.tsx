@@ -128,7 +128,7 @@ async function List({ searchParams }: { searchParams: PageProps<"/admin/messages
                   </span>
                 </td>
                 <td className={td}>
-                  <Link href={`/admin/messages/${m.id}`} className="hover:text-brand-accent">
+                  <Link href={`/admin/messages/${m.id}`} className="hover:text-link">
                     {m.subject}
                   </Link>
                 </td>

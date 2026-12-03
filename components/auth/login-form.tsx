@@ -77,7 +77,7 @@ export function LoginForm() {
             setForgotEmail(emailRef.current?.value ?? ""); // pre-fill with what was typed on the login form
             setForgotOpen(true);
           }}
-          className="-mt-2 self-end text-sm font-medium text-brand-accent hover:underline"
+          className="-mt-2 self-end text-sm font-medium text-link hover:underline"
         >
           ลืมรหัสผ่าน?
         </button>
@@ -94,7 +94,7 @@ export function LoginForm() {
           ยังไม่มีบัญชี?{" "}
           <Link
             href={redirectTo ? `/register?redirect=${encodeURIComponent(redirectTo)}` : "/register"}
-            className="font-semibold text-brand-accent hover:underline"
+            className="font-semibold text-link hover:underline"
           >
             Register
           </Link>

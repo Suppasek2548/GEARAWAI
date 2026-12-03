@@ -54,7 +54,7 @@ async function List() {
         {(data ?? []).map((s) => (
           <tr key={s.id} className="border-t border-line">
             <td className={`${td} font-semibold`}>
-              <Link href={`/admin/services/${s.id}`} className="hover:text-brand-accent">
+              <Link href={`/admin/services/${s.id}`} className="hover:text-link">
                 {s.name}
               </Link>
               {s.is_demo && <Badge className="ml-2">Demo</Badge>}

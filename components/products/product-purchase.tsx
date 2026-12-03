@@ -74,7 +74,7 @@ export function ProductPurchase({
 
       {/* Mobile sticky bottom bar */}
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-surface/95 px-4 py-3 backdrop-blur md:hidden">
-        <span className="font-display text-lg font-bold text-brand-lime">{formatTHB(effectivePrice)}</span>
+        <span className="font-display text-lg font-bold text-highlight">{formatTHB(effectivePrice)}</span>
         <AddToCartButton productId={productId} inStock={inStock} quantity={qty} className="flex-1" />
         <WishlistButton productId={productId} className="size-11" />
       </div>

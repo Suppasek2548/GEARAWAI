@@ -7,6 +7,7 @@ import { ChevronDown, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 import { Logo } from "./logo";
 import { CATEGORY_LINKS, MAIN_NAV, type HeaderUser } from "./nav-items";
+import { ThemeToggle } from "./theme-toggle";
 import { ButtonLink } from "@/components/ui/button";
 import { LogoutButton } from "@/components/auth/logout-button";
 
@@ -114,6 +115,10 @@ export function MobileDrawer({
             </div>
           </details>
         </nav>
+
+        <div className="border-t border-line p-4">
+          <ThemeToggle variant="inline" />
+        </div>
 
         <div className="mt-auto border-t border-line p-4">
           {user === undefined ? null : user ? (

@@ -43,14 +43,14 @@ export function BirthdayCard({ state, discountLabel }: { state: BirthdayCardStat
   return (
     <section
       aria-labelledby="bday-heading"
-      className="relative flex min-h-[220px] w-full max-w-[420px] flex-col justify-between gap-4 overflow-hidden rounded-card border border-brand-lime/40 bg-brand-gradient p-6"
+      className="relative flex min-h-[220px] w-full max-w-[420px] flex-col justify-between gap-4 overflow-hidden rounded-card border border-brand-lime/40 bg-brand-gradient p-6 scheme-dark"
     >
       <div className="flex items-start gap-4">
         <span className="flex size-16 shrink-0 items-center justify-center rounded-card bg-canvas/40">
           {current.kind === "claimed" ? (
-            <Gift className="size-9 text-brand-lime" aria-hidden />
+            <Gift className="size-9 text-highlight" aria-hidden />
           ) : (
-            <Cake className="size-9 text-brand-lime" aria-hidden />
+            <Cake className="size-9 text-highlight" aria-hidden />
           )}
         </span>
         <div>
@@ -104,7 +104,7 @@ export function BirthdayCard({ state, discountLabel }: { state: BirthdayCardStat
             {current.used ? "ใช้สิทธิ์แล้ว" : `ใช้ได้ถึง ${formatThaiDateTime(current.expiresAt)} (เวลาไทย)`}
           </p>
           {!current.used && (
-            <Link href="/cart" className="text-sm font-semibold text-brand-lime hover:underline">
+            <Link href="/cart" className="text-sm font-semibold text-highlight hover:underline">
               ใช้ตอนนี้ →
             </Link>
           )}
